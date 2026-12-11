@@ -1,7 +1,7 @@
 /**
  * Khēlē (khele) — Chronological Process Gallery Controller
- * Supports full-text search, category pills, tag chips, edition mode (curated/bw/all),
- * chronological sorting, and accessible keyboard lightbox with Color/Monochrome switching.
+ * Supports entry search, category pills, simple tag chips, edition mode (curated/bw/all),
+ * chronological sorting, single-card entry + contact-sheet rendering, and keyboard lightbox.
  */
 
 (() => {
@@ -22,9 +22,8 @@
   const lbMeta = document.getElementById('lb-meta');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
-  const lbCaption = document.getElementById('lb-caption');
+  const lbEdition = document.getElementById('lb-edition');
   const lbVariants = document.getElementById('lb-variants');
-  const lbTags = document.getElementById('lb-tags');
   const lbClose = document.getElementById('lb-close');
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
@@ -43,21 +42,17 @@
   function getUniqueCategories() {
     const set = new Set();
     DATA.entries.forEach((entry) => {
-      entry.photos.forEach((p) => set.add(p.category));
+      if (entry.category) set.add(entry.category);
     });
     return ['All', ...Array.from(set)];
   }
 
   function getUniqueTags() {
-    const counts = new Map();
+    const set = new Set();
     DATA.entries.forEach((entry) => {
-      entry.photos.forEach((p) => {
-        p.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-      });
+      (entry.tags || []).forEach((t) => set.add(t));
     });
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([tag, count]) => ({ tag, count }));
+    return Array.from(set);
   }
 
   function renderCategoryPills() {
@@ -84,7 +79,7 @@
     const allBtn = document.createElement('button');
     allBtn.type = 'button';
     allBtn.className = `tag-chip ${STATE.tag === 'all' ? 'is-active' : ''}`;
-    allBtn.textContent = 'all tags';
+    allBtn.textContent = 'all';
     allBtn.setAttribute('aria-pressed', STATE.tag === 'all' ? 'true' : 'false');
     allBtn.addEventListener('click', () => {
       STATE.tag = 'all';
@@ -93,11 +88,11 @@
     });
     tagChipsEl.appendChild(allBtn);
 
-    getUniqueTags().forEach(({ tag, count }) => {
+    getUniqueTags().forEach((tag) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `tag-chip ${STATE.tag === tag ? 'is-active' : ''}`;
-      btn.textContent = `#${tag} (${count})`;
+      btn.textContent = `#${tag}`;
       btn.setAttribute('aria-pressed', STATE.tag === tag ? 'true' : 'false');
       btn.addEventListener('click', () => {
         STATE.tag = STATE.tag === tag ? 'all' : tag;
@@ -115,8 +110,8 @@
           entry,
           photo,
           displaySrc: photo.src,
-          editionLabel: photo.variants.length > 1 ? `${photo.variants.length} editions` : 'Color',
-          displayTitle: photo.title,
+          editionLabel: photo.variants.length > 1 ? `${photo.variants.length} ed.` : 'Color',
+          showBadge: photo.variants.length > 1,
           variants: photo.variants
         }
       ];
@@ -128,29 +123,28 @@
         entry,
         photo,
         displaySrc: v.src,
-        editionLabel: v.label,
-        displayTitle: `${photo.title} — ${v.label}`,
+        editionLabel: 'B&W',
+        showBadge: true,
         variants: photo.variants
       }));
     }
 
-    // 'all': show every WebP frame flat (28 total)
+    // 'all': show every WebP frame flat
     return photo.variants.map((v) => ({
       entry,
       photo,
       displaySrc: v.src,
-      editionLabel: v.label,
-      displayTitle: v.label === 'Color' ? photo.title : `${photo.title} — ${v.label}`,
+      editionLabel: v.label === 'Monochrome' ? 'B&W' : 'Color',
+      showBadge: true,
       variants: photo.variants
     }));
   }
 
-  function matchesFilter(item) {
-    const { entry, photo, editionLabel } = item;
-    if (STATE.category !== 'All' && photo.category !== STATE.category) {
+  function entryMatchesFilter(entry, expandedItems) {
+    if (STATE.category !== 'All' && entry.category !== STATE.category) {
       return false;
     }
-    if (STATE.tag !== 'all' && !photo.tags.includes(STATE.tag)) {
+    if (STATE.tag !== 'all' && !(entry.tags || []).includes(STATE.tag)) {
       return false;
     }
     if (STATE.query.trim()) {
@@ -158,16 +152,15 @@
       const haystack = [
         entry.id,
         entry.title,
+        entry.displayDate,
         entry.phase,
+        entry.category,
         entry.eventType,
         entry.location,
         entry.summary,
-        entry.participants.join(' '),
-        photo.title,
-        photo.caption,
-        photo.category,
-        photo.tags.join(' '),
-        editionLabel
+        (entry.participants || []).join(' '),
+        (entry.tags || []).join(' '),
+        expandedItems.map((i) => i.variants.map((v) => v.label).join(' ')).join(' ')
       ]
         .join(' ')
         .toLowerCase();
@@ -196,12 +189,10 @@
     sortedEntries.forEach((entry) => {
       const expanded = [];
       entry.photos.forEach((p) => {
-        expandPhotoByEdition(entry, p).forEach((item) => {
-          if (matchesFilter(item)) expanded.push(item);
-        });
+        expandPhotoByEdition(entry, p).forEach((item) => expanded.push(item));
       });
 
-      if (!expanded.length) return;
+      if (!expanded.length || !entryMatchesFilter(entry, expanded)) return;
       matchedEntriesCount += 1;
 
       const article = document.createElement('article');
@@ -215,7 +206,7 @@
           <span class="log-badge">${entry.id}</span>
           <p class="log-date">${entry.displayDate}</p>
           <p class="log-phase">${entry.phase}</p>
-          <p class="log-type">${entry.eventType}</p>
+          <p class="log-type">${entry.category || entry.eventType}</p>
           <p class="log-location">${entry.location}</p>
         </div>
         <div class="log-body-col">
@@ -225,6 +216,36 @@
         </div>
       `;
 
+      const bodyCol = header.querySelector('.log-body-col');
+      if (bodyCol && entry.tags && entry.tags.length) {
+        const tagRow = document.createElement('div');
+        tagRow.className = 'entry-tags';
+        entry.tags.forEach((t) => {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = `mini-tag ${STATE.tag === t ? 'is-active' : ''}`;
+          tBtn.textContent = `#${t}`;
+          tBtn.setAttribute('aria-pressed', STATE.tag === t ? 'true' : 'false');
+          tBtn.addEventListener('click', () => {
+            STATE.tag = STATE.tag === t ? 'all' : t;
+            renderTagChips();
+            renderFeed();
+          });
+          tagRow.appendChild(tBtn);
+        });
+        bodyCol.appendChild(tagRow);
+      }
+
+      const galleryBody = document.createElement('div');
+      galleryBody.className = 'entry-gallery';
+
+      const bar = document.createElement('div');
+      bar.className = 'entry-gallery-bar';
+      bar.innerHTML = `
+        <span>${expanded.length} frames</span>
+        <span>Click any frame to inspect</span>
+      `;
+
       const grid = document.createElement('div');
       grid.className = 'photo-grid';
 
@@ -232,60 +253,35 @@
         const flatIdx = visibleFlatItems.length;
         visibleFlatItems.push(item);
 
-        const card = document.createElement('figure');
-        card.className = 'photo-card';
+        const tile = document.createElement('div');
+        tile.className = 'photo-tile';
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'photo-trigger';
-        btn.setAttribute('aria-label', `Inspect ${item.displayTitle}`);
+        btn.setAttribute('aria-label', `Inspect ${entry.id} frame ${item.photo.index}`);
         btn.innerHTML = `
           <img src="${item.displaySrc}" alt="${item.photo.alt}" width="${item.photo.width}" height="${item.photo.height}" loading="lazy">
-          <span class="photo-edition-badge">${item.editionLabel}</span>
+          <span class="photo-index-badge">#${item.photo.index}</span>
+          ${item.showBadge ? `<span class="photo-edition-badge">${item.editionLabel}</span>` : ''}
         `;
         btn.addEventListener('click', () => openLightbox(flatIdx));
 
-        const body = document.createElement('figcaption');
-        body.className = 'photo-body';
-        body.innerHTML = `
-          <div class="photo-top">
-            <span class="atomic-num">${entry.id} · #${item.photo.index}</span>
-            <span class="photo-cat">${item.photo.category}</span>
-          </div>
-          <h4 class="photo-title">${item.displayTitle}</h4>
-          <p class="photo-caption">${item.photo.caption}</p>
-        `;
-
-        const tagRow = document.createElement('div');
-        tagRow.className = 'card-tags';
-        item.photo.tags.forEach((t) => {
-          const tBtn = document.createElement('button');
-          tBtn.type = 'button';
-          tBtn.className = 'mini-tag';
-          tBtn.textContent = `#${t}`;
-          tBtn.addEventListener('click', () => {
-            STATE.tag = t;
-            renderTagChips();
-            renderFeed();
-          });
-          tagRow.appendChild(tBtn);
-        });
-
-        body.appendChild(tagRow);
-        card.appendChild(btn);
-        card.appendChild(body);
-        grid.appendChild(card);
+        tile.appendChild(btn);
+        grid.appendChild(tile);
       });
 
+      galleryBody.appendChild(bar);
+      galleryBody.appendChild(grid);
       article.appendChild(header);
-      article.appendChild(grid);
+      article.appendChild(galleryBody);
       feedEl.appendChild(article);
     });
 
     if (!visibleFlatItems.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.innerHTML = `<p>No photographs match the current filter combination.</p>`;
+      empty.innerHTML = `<p>No log entries match the current filter combination.</p>`;
       const clearBtn = document.createElement('button');
       clearBtn.type = 'button';
       clearBtn.className = 'btn btn-secondary';
@@ -313,16 +309,19 @@
     const item = visibleFlatItems[currentLbIndex];
     if (!item) return;
     const { entry, photo, variants } = item;
+    const activeVariant = variants.find((v) => v.src === activeSrc) || variants[0];
 
     if (lbMeta) {
-      lbMeta.textContent = `${entry.id} · ${entry.displayDate} · #${photo.index} · ${photo.width}×${photo.height} WebP`;
+      lbMeta.textContent = `${entry.id} · ${entry.displayDate} · Frame #${photo.index} · ${photo.width}×${photo.height} WebP`;
     }
     if (lbImg) {
       lbImg.src = activeSrc;
       lbImg.alt = photo.alt;
     }
-    if (lbTitle) lbTitle.textContent = photo.title;
-    if (lbCaption) lbCaption.textContent = photo.caption;
+    if (lbTitle) lbTitle.textContent = `${entry.id} — ${entry.title}`;
+    if (lbEdition) {
+      lbEdition.textContent = `${activeVariant ? activeVariant.label : 'Color'} · ${currentLbIndex + 1} / ${visibleFlatItems.length}`;
+    }
 
     if (lbVariants) {
       lbVariants.innerHTML = '';
@@ -337,16 +336,6 @@
           lbVariants.appendChild(vBtn);
         });
       }
-    }
-
-    if (lbTags) {
-      lbTags.innerHTML = '';
-      photo.tags.forEach((t) => {
-        const span = document.createElement('span');
-        span.className = 'mini-tag';
-        span.textContent = `#${t}`;
-        lbTags.appendChild(span);
-      });
     }
 
     if (lbPrev) lbPrev.disabled = currentLbIndex <= 0;

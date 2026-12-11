@@ -93,7 +93,7 @@
   color: var(--ink-muted);
 }
 
-/* Chronological Log Entries */
+/* Chronological Log Entries (Single Unified Card) */
 .gallery-feed {
   display: flex;
   flex-direction: column;
@@ -177,18 +177,67 @@
   color: var(--ink);
 }
 
-/* Photo Grid */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border);
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
 }
 
-.photo-card {
+.mini-tag {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  padding: 0.16rem 0.48rem;
+  border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.mini-tag:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.mini-tag.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+/* Unified Contact-Sheet Gallery Inside Entry Card */
+.entry-gallery {
+  padding: 1.15rem 1.5rem 1.5rem;
+  background: var(--surface);
+}
+
+.entry-gallery-bar {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  background: transparent;
+}
+
+.photo-tile {
+  border: 1px solid var(--border);
+  background: var(--surface-recessed);
+  overflow: hidden;
 }
 
 .photo-trigger {
@@ -205,6 +254,11 @@
   position: relative;
 }
 
+.photo-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .photo-trigger img {
   width: 100%;
   height: 100%;
@@ -214,85 +268,30 @@
 }
 
 .photo-trigger:hover img {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
+.photo-index-badge,
 .photo-edition-badge {
   position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
-  font-size: 0.68rem;
+  bottom: 0.4rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.18rem 0.45rem;
-  background: rgba(26, 26, 24, 0.86);
+  padding: 0.12rem 0.36rem;
+  background: rgba(26, 26, 24, 0.78);
   color: var(--surface);
   border-radius: var(--radius);
 }
 
-.photo-body {
-  padding: 1rem 1.1rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  flex: 1;
+.photo-index-badge {
+  left: 0.4rem;
+  font-size: 0.66rem;
 }
 
-.photo-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.photo-cat {
-  color: var(--accent-text);
-  font-weight: 500;
-}
-
-.photo-title {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-
-.photo-caption {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  line-height: 1.45;
-  flex: 1;
-}
-
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.35rem;
-}
-
-.mini-tag {
-  appearance: none;
-  font-family: inherit;
-  font-size: 0.7rem;
-  padding: 0.12rem 0.4rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink-muted);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.mini-tag:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+.photo-edition-badge {
+  right: 0.4rem;
+  font-size: 0.64rem;
 }
 
 .empty-state {
@@ -370,7 +369,7 @@
 
 .lb-head-row h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -378,12 +377,6 @@
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-}
-
-.lb-caption {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
 }
 
 .lb-foot-row {
@@ -413,12 +406,12 @@
     padding-bottom: 1rem;
   }
   .photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .photo-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

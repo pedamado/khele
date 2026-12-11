@@ -50,7 +50,7 @@
             <div class="cell-bottom">
               <p class="cell-name">Process Archive</p>
               <p class="cell-sub">Labs · Trials · Workshops</p>
-              <p class="cell-metrics"><strong>28</strong> Optimized WebP Frames</p>
+              <p class="cell-metrics"><strong>23</strong> Optimized WebP Frames</p>
             </div>
           </article>
 
@@ -79,7 +79,7 @@
           <div>
             <h2 id="controls-title">Search, Filter &amp; Sort Archive</h2>
             <p class="section-desc">
-              Every visual frame is tagged by chemical process, equipment, team member, and research phase.
+              Browse chronological process entries by keyword, category, tag, or photo edition.
             </p>
           </div>
         </header>
@@ -92,7 +92,7 @@
                 id="gallery-search"
                 class="text-input"
                 type="search"
-                placeholder="Search e.g. maltol, microwave, Alexandra, solvents, monochrome..."
+                placeholder="Search log entries e.g. lab visit, chelation, synthesis, Alexandra, monochrome..."
                 autocomplete="off"
               >
             </div>
@@ -100,9 +100,9 @@
             <div class="control-block">
               <span class="control-label" id="edition-label">02 / Edition View</span>
               <div class="segmented" role="group" aria-labelledby="edition-label">
-                <button type="button" class="seg-btn is-active" data-edition="curated" aria-pressed="true">Curated (15)</button>
-                <button type="button" class="seg-btn" data-edition="bw" aria-pressed="false">Monochrome (13)</button>
-                <button type="button" class="seg-btn" data-edition="all" aria-pressed="false">All Frames (28)</button>
+                <button type="button" class="seg-btn is-active" data-edition="curated" aria-pressed="true">Curated (13)</button>
+                <button type="button" class="seg-btn" data-edition="bw" aria-pressed="false">Monochrome (10)</button>
+                <button type="button" class="seg-btn" data-edition="all" aria-pressed="false">All Frames (23)</button>
               </div>
             </div>
 
@@ -165,9 +165,8 @@
           <h3 id="lb-title"></h3>
           <div id="lb-variants" class="lb-variants" role="group" aria-label="Image color editions"></div>
         </div>
-        <p id="lb-caption" class="lb-caption"></p>
         <div class="lb-foot-row">
-          <div id="lb-tags" class="card-tags"></div>
+          <span id="lb-edition" class="bay-tag"></span>
           <div class="lb-nav">
             <button type="button" id="lb-prev" class="btn btn-secondary">← Previous</button>
             <button type="button" id="lb-next" class="btn btn-secondary">Next →</button>

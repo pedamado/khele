@@ -61,7 +61,7 @@ khele/
 ├── main.js             # Interactive Periodic REE Strip & Socio-Chemical Trial Console
 ├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
 ├── gallery.css         # Gallery grid, filter bar & accessible lightbox styles
-├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 28 WebPs)
+├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 23 WebPs)
 ├── gallery.js          # Search, category/tag/edition filtering, sorting & lightbox controller
 ├── README.md           # Repository documentation & project charter
 ├── LICENSE             # CC BY-SA 4.0 International legal text (all non-font materials)
