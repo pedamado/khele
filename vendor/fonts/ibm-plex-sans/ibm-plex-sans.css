@@ -1,0 +1,18 @@
+/* IBM Plex Sans Variable (@ibm/plex-sans-variable@1.0.0) — SIL OFL 1.1 */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./IBMPlexSansVar-Roman.woff2') format('woff2');
+  font-weight: 100 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./IBMPlexSansVar-Italic.woff2') format('woff2');
+  font-weight: 100 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}

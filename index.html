@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khēlē (khele) — Socio-Chemical Variable Typography &amp; AI-Expanded Design | iChem4M</title>
+  <meta name="description" content="Khēlē (khele): socio-chemical OpenType 1.9 variable typography, experimental letterform trials, and AI-expanded FontLab/Python design research for iChem4M (NORTE2030).">
+  <link rel="stylesheet" href="./vendor/fonts/ibm-plex-sans/ibm-plex-sans.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Khēlē project home">
+        <span class="indicator-dot" aria-hidden="true"></span>
+        <span class="brand-title">Khēlē</span>
+        <span class="brand-meta">khele · χηλή</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#crossover">Crossover</a>
+        <a href="#elements">Elements</a>
+        <a href="#trials">Trials</a>
+        <a href="#method">Method</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#repository">Hub</a>
+      </nav>
+
+      <div class="header-status">
+        <span class="status-pill">Phase 01 · Trials</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: Periodic Element Cell + Public Communication Intro -->
+    <section id="top" class="section hero-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="periodic-hero-grid">
+          <article class="element-hero-card" aria-label="Project elemental specimen card">
+            <div class="cell-top">
+              <span class="atomic-num">01 · A2×A5.3</span>
+              <span class="cell-tag">NORTE2030</span>
+            </div>
+            <div class="cell-symbol" aria-hidden="true">Kh</div>
+            <div class="cell-bottom">
+              <p class="cell-name">Khēlē (khele)</p>
+              <p class="cell-sub">Chelation → Variable Type</p>
+              <p class="cell-metrics">Fe · Cu → <strong>63 Eu</strong></p>
+            </div>
+          </article>
+
+          <div class="hero-copy">
+            <p class="eyebrow">iChem4M · FBAUP / i2ADS Design Research Hub</p>
+            <h1 id="hero-title">Typography as a reversible socio-chemical reaction.</h1>
+            <p class="lead">
+              <strong>Khēlē</strong> is an experimental typographic research and development initiative led by
+              <strong>Pedro Amado</strong> within the <strong>i2ADS</strong> team for <strong>iChem4M</strong>
+              (<em>Inovação em Química para Matérias-Primas Críticas</em>). Bridging organic chemistry
+              and interaction design, it translates clean Rare Earth chelation into living letterforms,
+              data-visualization tools, and AI-expanded design methods.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#trials">Open Trial Console</a>
+              <a class="btn btn-secondary" href="./README.md">Read Repository README</a>
+            </div>
+            <dl class="hero-specs">
+              <div>
+                <dt>Author &amp; Unit</dt>
+                <dd>Pedro Amado · i2ADS (FBAUP)</dd>
+              </div>
+              <div>
+                <dt>Lab Bridge</dt>
+                <dd>Task 2 (CIQUP) → Task 5.3 / 5.4</dd>
+              </div>
+              <div>
+                <dt>Target Artifact</dt>
+                <dd>OpenType 1.9 VF + Web &amp; Kit</dd>
+              </div>
+              <div>
+                <dt>Next Milestone</dt>
+                <dd>M24 · 30 March 2027</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: i2ADS Contribution & Task Crossover -->
+    <section id="crossover" class="section" aria-labelledby="crossover-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">01</span>
+          <div>
+            <h2 id="crossover-title">Team Context &amp; Task Crossover</h2>
+            <p class="section-desc">
+              Positioned inside the 7-unit University of Porto iChem4M consortium, this track connects
+              bench chemistry in Task 2 with public data visualization and citizen science in Task 5.
+            </p>
+          </div>
+        </header>
+
+        <div class="matrix-grid cols-4">
+          <article class="cell-card">
+            <div class="cell-top">
+              <span class="atomic-num">15%</span>
+              <span class="cell-tag">FBAUP</span>
+            </div>
+            <h3 class="card-symbol">i2ADS</h3>
+            <p class="card-label">Art, Design &amp; Society</p>
+            <p class="card-text">
+              Leads iChem4M's visual, interactive, and participatory dissemination: data visualization tools,
+              <em>S+T+ARTS</em> residencies, <em>Live Creative Labs</em>, citizen-science workshops, and exhibition.
+            </p>
+          </article>
+
+          <article class="cell-card accent-border">
+            <div class="cell-top">
+              <span class="atomic-num">A#2</span>
+              <span class="cell-tag">CIQUP · FCUP</span>
+            </div>
+            <h3 class="card-symbol">Quel</h3>
+            <p class="card-label">Rare Earth Chelators</p>
+            <p class="card-text">
+              Led by <strong>Prof. Alexandra Gaspar</strong> (&amp; Jorge Garrido). Synthesizes eco-friendly,
+              reversible carbon-hydrogen chelators and nanoplatforms to capture lanthanides cleanly.
+            </p>
+          </article>
+
+          <article class="cell-card accent-border">
+            <div class="cell-top">
+              <span class="atomic-num">A#5.3</span>
+              <span class="cell-tag">CETAPS · CIQUP · i2ADS</span>
+            </div>
+            <h3 class="card-symbol">Vizz</h3>
+            <p class="card-label">Data Visualization Tools</p>
+            <p class="card-text">
+              Led under A#5 (<strong>Prof. Carla Morais</strong>) with <code>RC</code>, <strong>Pedro Amado</strong>,
+              and <strong>Pedro Cardoso</strong>: interactive tools &amp; variable typography for iChem4M infographics and web.
+            </p>
+          </article>
+
+          <article class="cell-card">
+            <div class="cell-top">
+              <span class="atomic-num">A#5.4</span>
+              <span class="cell-tag">Citizen Science</span>
+            </div>
+            <h3 class="card-symbol">Labs</h3>
+            <p class="card-label">Co-Creation &amp; Workshops</p>
+            <p class="card-text">
+              With <strong>Camila Mangueira</strong>, <code>JL</code>, <strong>Tiago Pinho</strong>, and
+              <strong>Paulo Almeida</strong>: translating findings into tactile modular kits, stencils, and school/museum labs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Periodic Strip — Model Metals -> 17 Rare Earth Elements -->
+    <section id="elements" class="section" aria-labelledby="elements-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">02</span>
+          <div>
+            <h2 id="elements-title">Periodic Scope: Model Metals → 17 Rare Earth Elements</h2>
+            <p class="section-desc">
+              Task 2 screens chelators on abundant Iron (<code>Fe</code>) and Copper (<code>Cu</code>) before
+              targeting Europium (<code>Eu</code>) as its lanthanide proof of concept. Select any tile to inspect its role.
+            </p>
+          </div>
+        </header>
+
+        <div class="periodic-legend" aria-label="Element category legend">
+          <span><i class="swatch swatch-model" aria-hidden="true"></i> Model Screening Metals (Fe, Cu)</span>
+          <span><i class="swatch swatch-ree" aria-hidden="true"></i> Rare Earth Elements (Sc, Y, La–Lu)</span>
+          <span><i class="swatch swatch-poc" aria-hidden="true"></i> Task 2 Proof-of-Concept Lanthanide (63 Eu)</span>
+        </div>
+
+        <div id="periodic-strip" class="periodic-strip" role="group" aria-label="Model metals and 17 Rare Earth Elements">
+          <!-- Rendered by main.js -->
+        </div>
+
+        <div id="element-readout" class="readout-console" aria-live="polite">
+          <!-- Updated by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Interactive Socio-Chemical Typography Trial Console -->
+    <section id="trials" class="section" aria-labelledby="trials-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">03</span>
+          <div>
+            <h2 id="trials-title">Socio-Chemical Typography Trial Console</h2>
+            <p class="section-desc">
+              An early behavioral sketch of <strong>Khēlē</strong>: constrained writing evokes resource scarcity,
+              carbon bond order trades spacing for external connectors, and every state remains reversible.
+            </p>
+          </div>
+        </header>
+
+        <div class="braun-console">
+          <div class="console-controls">
+            <div class="control-block">
+              <label for="specimen-input" class="control-label">01 / Specimen Input</label>
+              <input
+                id="specimen-input"
+                class="text-input"
+                type="text"
+                maxlength="48"
+                value="CHELATION · EUROPIUM 63"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+
+            <div class="control-block">
+              <span class="control-label" id="stage-label">02 / Staged Trial (Scarcity &amp; Substitution)</span>
+              <div class="segmented" role="group" aria-labelledby="stage-label">
+                <button type="button" class="seg-btn is-active" data-stage="fe" aria-pressed="true">v0.1 · Fe</button>
+                <button type="button" class="seg-btn" data-stage="cu" aria-pressed="false">v0.2 · Cu</button>
+                <button type="button" class="seg-btn" data-stage="eu" aria-pressed="false">v1.0 · Eu</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label for="bond-slider" class="control-label">
+                03 / Carbon Bond Order: <strong id="bond-readout">Double (C=C · Alceno · 4 hooks)</strong>
+              </label>
+              <div class="slider-row">
+                <input id="bond-slider" class="rams-slider" type="range" min="1" max="3" step="1" value="2">
+                <span class="connector-meter" id="connector-meter" aria-label="Remaining free carbon connectors">
+                  4/6 FREE
+                </span>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label" id="lens-label">04 / Inspection Lens (TLC Screening)</span>
+              <div class="segmented" role="group" aria-labelledby="lens-label">
+                <button type="button" class="seg-btn is-active" data-lens="visible" aria-pressed="true">Visible</button>
+                <button type="button" class="seg-btn" data-lens="tlc" aria-pressed="false">TLC + FeCl₃</button>
+                <button type="button" class="seg-btn" data-lens="uv" aria-pressed="false">UV 254nm</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="specimen-bay" class="specimen-bay" data-lens="visible">
+            <div class="bay-header">
+              <span class="bay-tag" id="bay-stage-tag">STAGE: v0.1-Fe · UNRESTRICTED SCREENING</span>
+              <button type="button" id="reset-trial" class="reset-btn">Reset (Reversible)</button>
+            </div>
+
+            <p id="specimen-output" class="specimen-output" aria-live="polite"></p>
+
+            <div class="bay-footer">
+              <p id="trial-explanation" class="trial-explanation"></p>
+              <p id="stoich-telemetry" class="stoich-telemetry"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Dual Research Method (Artifact Trials + AI-Expanded Design) -->
+    <section id="method" class="section" aria-labelledby="method-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">04</span>
+          <div>
+            <h2 id="method-title">Dual Research &amp; Development Method</h2>
+            <p class="section-desc">
+              Delivering an interoperable public communication system while investigating new AI-expanded
+              methods in typographic design development.
+            </p>
+          </div>
+        </header>
+
+        <div class="matrix-grid cols-2">
+          <article class="cell-card tall-card">
+            <div class="cell-top">
+              <span class="atomic-num">M1</span>
+              <span class="cell-tag">Artifact Pipeline</span>
+            </div>
+            <h3>Trials → Proofs of Concept → Communication Deliverable</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Conceptual Drawings &amp; Modules:</strong> Geometric letter primitives inspired by
+                carbon tetravalence, protecting groups (mask/unmask), and doubling chelating hooks.
+              </li>
+              <li>
+                <strong>Constrained Writing &amp; OpenType 1.9:</strong> JavaScript and OpenType <code>GSUB</code>
+                contextual substitutions evoking limited access and exact stoichiometry, paired with
+                process axes (<code>EXTR</code>, <code>CHEL</code>, <code>SUST</code>) and <code>COLR</code> palettes.
+              </li>
+              <li>
+                <strong>Interoperable Outputs:</strong> Built for humans, iChem4M infographics, website data
+                visualizations, physical laser/3D/stencil kits, and a Research Catalogue exposition.
+              </li>
+            </ul>
+          </article>
+
+          <article class="cell-card tall-card">
+            <div class="cell-top">
+              <span class="atomic-num">M2</span>
+              <span class="cell-tag">Research in Design</span>
+            </div>
+            <h3>AI-Assisted / Expanded Scripting (FontLab + Python)</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Human-in-the-Pilot-Seat AI:</strong> Guided by
+                <a href="https://microsoft.design/articles/the-art-of-playing-a-supporting-role/" target="_blank" rel="noopener noreferrer">Microsoft Design's <em>The Art of Playing a Supporting Role</em></a>,
+                treating AI as a supportive creative partner that amplifies designer intent.
+              </li>
+              <li>
+                <strong>FontLab &amp; Python Automation:</strong> Developing scripted workflows to generate,
+                test, and recombine componentized modular glyphs and contextual reaction tables.
+              </li>
+              <li>
+                <strong>Documented Methodology:</strong> Every script, trial, and design failure/success is
+                captured in an open knowledge base to advance design-research pedagogy at FBAUP / i2ADS.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Roadmap 2025 - 2028 -->
+    <section id="roadmap" class="section" aria-labelledby="roadmap-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">05</span>
+          <div>
+            <h2 id="roadmap-title">Execution Roadmap (2025 – 2028)</h2>
+            <p class="section-desc">
+              Aligned with the official 36-month iChem4M schedule (<code>01 Apr 2025 – 31 Mar 2028</code>).
+            </p>
+          </div>
+        </header>
+
+        <div class="matrix-grid cols-4">
+          <article class="cell-card is-current">
+            <div class="cell-top">
+              <span class="atomic-num">NOW</span>
+              <span class="cell-tag">Oct – Dec 2026</span>
+            </div>
+            <h3 class="roadmap-title">Lab Immersion &amp; Trials</h3>
+            <p class="card-text">
+              CIQUP Task 2 visits, chemistry synthesis, modular drawings (<code>v0.1-Fe</code>),
+              FontLab/Python scripting trials, and GitHub Hub launch.
+            </p>
+          </article>
+
+          <article class="cell-card">
+            <div class="cell-top">
+              <span class="atomic-num">M24</span>
+              <span class="cell-tag">30 Mar 2027</span>
+            </div>
+            <h3 class="roadmap-title">Task 5.3 Online Release</h3>
+            <p class="card-text">
+              Functional interactive data-visualization piece and variable typography specimen integrated
+              into the iChem4M website.
+            </p>
+          </article>
+
+          <article class="cell-card">
+            <div class="cell-top">
+              <span class="atomic-num">LABS</span>
+              <span class="cell-tag">Apr – Oct 2027</span>
+            </div>
+            <h3 class="roadmap-title">Creative Labs &amp; Workshops</h3>
+            <p class="card-text">
+              <em>Live Creative Labs on Critical Matters</em>, physical modular/stencil Type Game production,
+              and citizen-science school/museum pilots.
+            </p>
+          </article>
+
+          <article class="cell-card">
+            <div class="cell-top">
+              <span class="atomic-num">M36</span>
+              <span class="cell-tag">Jan – Mar 2028</span>
+            </div>
+            <h3 class="roadmap-title">iChem4M Day &amp; Exhibition</h3>
+            <p class="card-text">
+              Open R&amp;D showcase (Jan 2028), peer-reviewed Open Access papers, Research Catalogue exposition,
+              and final physical exhibition (31 Mar 2028).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Repository Hub -->
+    <section id="repository" class="section" aria-labelledby="repo-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">06</span>
+          <div>
+            <h2 id="repo-title">Repository Hub &amp; Open Resources</h2>
+            <p class="section-desc">
+              Public artifacts follow FAIR (<em>Findable, Accessible, Interoperable, Reusable</em>) and
+              Open Access standards as releases mature.
+            </p>
+          </div>
+        </header>
+
+        <div class="matrix-grid cols-3">
+          <a class="cell-link" href="./README.md">
+            <span class="atomic-num">DOC</span>
+            <strong>README.md</strong>
+            <span>Project charter &amp; full consortium brief</span>
+          </a>
+          <a class="cell-link" href="./fonts/">
+            <span class="atomic-num">OTF</span>
+            <strong>fonts/</strong>
+            <span>OpenType 1.9 variable &amp; COLR builds</span>
+          </a>
+          <a class="cell-link" href="./docs/">
+            <span class="atomic-num">KB</span>
+            <strong>docs/</strong>
+            <span>Syntheses, trials &amp; workshop guiões</span>
+          </a>
+          <a class="cell-link" href="./site/">
+            <span class="atomic-num">APP</span>
+            <strong>site/</strong>
+            <span>p5.js &amp; Task 5.3 web prototypes</span>
+          </a>
+          <a class="cell-link" href="./assets/">
+            <span class="atomic-num">KIT</span>
+            <strong>assets/</strong>
+            <span>Laser, 3D-print &amp; stencil templates</span>
+          </a>
+          <a class="cell-link" href="./vendor/">
+            <span class="atomic-num">VND</span>
+            <strong>vendor/</strong>
+            <span>Locally vendorized fonts &amp; JS libs (zero CDN)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">
+          <span class="indicator-dot" aria-hidden="true"></span>
+          <strong>Khēlē (khele)</strong> — Pedro Amado · FBAUP / i2ADS
+        </p>
+        <p class="footer-note">
+          Developed within the i2ADS WP5 team (Pedro Amado, Pedro Cardoso, Camila Mangueira, Tiago Pinho,
+          Paulo Almeida, Luís Nunes, RC, JL) in collaboration with CIQUP Task 2 (Prof. Alexandra Gaspar,
+          Jorge Garrido) and Task 5 Lead (Prof. Carla Morais), CETAPS, IFIMUP, ICT, CEFT &amp; CONSTRUCT —
+          Universidade do Porto.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Operation:</strong> NORTE2030-FEDER-02706400 (iChem4M)</p>
+        <p><strong>Funding:</strong> Co-financed by EU FEDER · NORTE 2030 · Portugal 2030</p>
+        <p><strong>Licenses (Draft):</strong> SIL OFL 1.1 (Fonts &amp; Vendorized IBM Plex Sans) · MIT (Code) · CC BY 4.0 (Docs)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

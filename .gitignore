@@ -1,0 +1,30 @@
+# macOS & Finder
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Office / Temp Lock Files
+~$*
+*.tmp
+
+# Node / Web Build Artifacts
+node_modules/
+.cache/
+dist/
+.parcel-cache/
+.vite/
+
+# Python / Font Build Caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Font Editor Temp / Autosave
+*.glyphs~
+*.ufo.bak/
+instance_ufo/
+master_ufo/
+build/

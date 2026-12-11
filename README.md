@@ -1,0 +1,109 @@
+# Khēlē (`khele`)
+
+**Socio-Chemical Variable Typography, Experimental Letterform Trials & AI-Expanded Design Research for iChem4M**
+
+> **Repository:** `khele` · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
+> **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)  
+> **GitHub Pages Hub:** `https://pedamado.github.io/khele/` *(staged at repository root via `index.html`, `styles.css`, `main.js`)*
+
+**Suggested GitHub "About" Description:**  
+`Khēlē (khele): socio-chemical OpenType 1.9 variable typography, experimental letterform trials, and AI-expanded FontLab/Python design research translating Rare Earth chelation into public communication tools for iChem4M (NORTE2030).`
+
+**Suggested GitHub Topics:**  
+`typography` · `variable-fonts` · `opentype` · `fontlab` · `python` · `ai-assisted-design` · `data-visualization` · `rare-earth-elements` · `ichem4m` · `i2ads`
+
+---
+
+## 1. Overview & Authorship
+
+**Khēlē** (from the ancient Greek *χηλή* / *khēlē*, "claw" or "pincer"—the etymological root of *chelation*) is an experimental typographic research and development project initiated and maintained by **Pedro Amado** (Professor & Researcher in Digital Design, Typography, and Interaction Design at **FBAUP / i2ADS**, University of Porto).
+
+While this repository documents Pedro Amado's individual design-research track, it is conducted **within the multidisciplinary i2ADS team** and embedded inside **iChem4M** (*Inovação em Química para Matérias-Primas Críticas*, `NORTE2030-FEDER-02706400`, `01 April 2025 – 31 March 2028`), a 7-unit University of Porto consortium led by **CIQUP** (Prof. Luís Belchior Santos).
+
+### The i2ADS Contribution & Task Crossover
+
+- **i2ADS in iChem4M (15% consortium partner):** Leads the artistic, visual-communication, and participatory design dimensions of **Activity 5 (*Educação, Divulgação e Envolvimento Social*, led by Prof. Carla Morais, CIQUP)**, delivering **Task 5.3** interactive data visualization tools, **Task 5.4** *S+T+ARTS*-inspired co-creation residencies, *Live Creative Labs on Critical Matters*, citizen-science workshops, and the final exhibition/publication.
+- **Pedro Amado's Specific Crossover (`A#2 ↔ A#5.3 / A#5.4`):**
+  - **Scientific Immersion — Activity 2 (*Desenvolvimento de novas plataformas quelantes de terras raras*, led by Prof. Alexandra Gaspar & Jorge Garrido, CIQUP):** Accompanying the organic chemistry bench workflow—synthesizing biocompatible, **reversible** carbon-hydrogen chelating ligands designed to capture lanthanides (*lantanídeos*) cleanly through staged protection/deprotection, exact stoichiometry (moles), microwave synthesis, model-metal screening (`Fe`, `Cu` → `Eu` Europium proof of concept), and Thin-Layer Chromatography (TLC / UV / $\text{FeCl}_3$ phenol screening).
+  - **Visual & Interactive Translation — Activity 5.3 (*Desenvolvimento de ferramentas de visualização de dados*, CETAPS, CIQUP, i2ADS: `RC`, Pedro Amado, Pedro Cardoso)** and **Activity 5.4 (*Ciência Cidadã*, with Camila Mangueira, `JL`, Tiago Pinho, Paulo Almeida, plus Luís Nunes in the i2ADS team):** Translating Task 2's chemical logic into a digital variable typeface, interactive data-visualization tools, infographics, and tactile citizen-science kits.
+
+---
+
+## 2. Dual Research & Development Aims
+
+### A. Experimental Artifact Pipeline (*Trials → Proofs of Concept → Deliverable*)
+Mirroring the staged methodology of chemical chelation research—**trials first, then proofs of concept, then validated applications**—`Khēlē` evolves through conceptual letterform drawings and behavioral experiments before coalescing into a production communication artifact:
+
+1. **Conceptual Drawings & Staged Trials (`v0.1-Fe` → `v0.2-Cu` → `v1.0-Eu`):**
+   - Modular glyph primitives ("atoms", "ions", and "chelating claws") governed by carbon-like valence connectors (single `C–C`, double `C=C` tighter/stronger with fewer external hooks, triple `C≡C`).
+   - **Constrained / Scarce Writing:** JavaScript and OpenType contextual substitution tables (`GSUB` `calt`/`liga`) that restrict available characters, enforce stoichiometric letter budgets, or mutate glyphs reversibly—evoking scarce access to Critical Raw Materials and multi-stage synthesis.
+   - **Process-Mimesis Variable Axes & `COLR` Layers:** OpenType 1.9 axes simulating extraction/elution (`EXTR`), chelation/binding (`CHEL`), and biocompatibility/sustainability (`SUST`), alongside TLC-inspired capillary and UV-reveal (`FeCl₃` / `Eu` luminescence) color states.
+2. **Interoperable Communication Deliverable:**
+   - A functional **OpenType 1.9 Variable & Color Typeface** designed to interoperate seamlessly with human writers, editorial reports, iChem4M infographics, the project website, an interactive `p5.js`/web visualization tool, a physical laser-cut/3D-printed/stencil *Type Game*, and a **Research Catalogue** visual exposition—raising public awareness of why cleaner, less impactful Rare Earth chelation matters for the energy transition.
+
+### B. Research in Design: AI-Expanded & Scripted Typography
+Alongside the public communication artifact, `Khēlē` investigates **new methods for AI-assisted and AI-expanded design development**:
+- **Human-in-the-Pilot-Seat AI:** Informed by [Microsoft Design (*The Art of Playing a Supporting Role*)](https://microsoft.design/articles/the-art-of-playing-a-supporting-role/), exploring AI as a collaborative "sidekick" that augments design exploration while keeping typographic judgment and authorship firmly with the designer.
+- **Advanced Scripting (`FontLab` + `Python`):** Combining AI-assisted ideation with **FontLab / Python scripting** to procedurally generate, recombine, and test componentized/modular glyph systems, OpenType feature tables, and parameterized reaction trials.
+
+---
+
+## 3. Repository Structure & GitHub Pages Deployment
+
+```text
+khele/
+├── index.html      # Public Hub (Dieter Rams / Periodic-Table minimalist layout)
+├── styles.css      # Modernist stylesheet (Supreme font, off-white/carbon/orange)
+├── main.js         # Interactive Periodic REE Strip & Socio-Chemical Trial Console
+├── README.md       # Repository documentation & project charter
+├── .gitignore      # Excludes macOS clutter, office locks, node/python build caches
+├── fonts/          # Compiled public OpenType 1.9 variable fonts (.ttf, .woff2) & specimens
+├── docs/           # Synthesized findings, methodology notes & citizen-science activity guiões
+├── site/           # Standalone interactive prototypes (e.g., p5.js font-export & Task 5.3 apps)
+├── assets/         # Public diagrams, TLC/lab visuals & laser/3D/stencil kit templates
+└── vendor/         # Locally vendorized webfonts & third-party JS/CSS libraries (zero external CDNs)
+```
+
+### Zero-CDN Vendorization Policy
+Every webfont and third-party library used in the public hub and web prototypes is **vendorized locally** under [`vendor/`](vendor/README.md) with its exact version and open-source license file—guaranteeing offline reliability and legal redistribution on GitHub:
+- **Hub UI Typeface:** **IBM Plex Sans Variable** (`@ibm/plex-sans-variable@1.0.0`, `wght: 100–700`, `wdth: 75%–100%`) licensed under **SIL Open Font License 1.1** (chosen over proprietary ITF FFL fonts so font binaries can be legally bundled and redistributed in a public repository).
+- **Zero External JS Libraries:** The hub uses pure dependency-free vanilla JavaScript (`main.js`). Any future libraries (`p5.js`, `opentype.js`, etc.) will be vendorized under `vendor/` before publishing.
+
+### Publishing with GitHub Pages
+Because `index.html`, `styles.css`, and `main.js` live directly at the repository root with zero build dependencies:
+1. Push the contents of `public/` to `github.com/pedamado/khele`.
+2. In the GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **Deploy from a branch**, choose **`main`** and **`/ (root)`**, then save.
+4. Your hub will go live at `https://pedamado.github.io/khele/`.
+
+---
+
+## 4. Roadmap & Key Milestones (`2025 – 2028`)
+
+| Milestone / Window | Scope |
+| :--- | :--- |
+| **Oct – Dec 2026 *(Current)*** | CIQUP lab accompaniment (`A#2`), modular letterform trials (`v0.1-Fe`), AI + FontLab/Python scripting experiments, and GitHub Hub setup |
+| **Oct 2026 – Jun 2027** | Data verification & treatment (`A#1.4`, `A#2`, `A#5.2`) feeding data-driven typographic behaviors |
+| **30 March 2027 *(M24)*** | **Task 5.3 Milestone:** Interactive data visualization piece & online tools integrated on the iChem4M website |
+| **Apr – Oct 2027** | *Live Creative Labs on Critical Matters* (`Apr–Jul 2027`), Summer Residency & Citizen Science Workshops (`Jun–Oct 2027`) |
+| **Aug 2027 – Feb 2028** | Peer-reviewed Open Access papers & international conference communications |
+| **Jan 2028** | *iChem4M Day* — consortium-wide open R&D showcase |
+| **31 March 2028 *(M36)*** | **Final Milestone:** Physical & Research Catalogue exhibition + final artistic research publication |
+
+---
+
+## 5. Team, Principles & Acknowledgements
+
+- **Author & Artifact Lead:** Pedro Amado (`FBAUP` / `i2ADS`)
+- **i2ADS Team (WP5):** Pedro Amado (`PA`), Pedro Cardoso (`PC`), Camila Mangueira (`CM`), Tiago Pinho (`TP`), Paulo Almeida (`PAlm`), Luís Nunes (`LPN`), `RC`, `JL`
+- **Activity 2 Chemistry Collaborators (`CIQUP` / `FCUP`):** Prof. Alexandra Gaspar (Lead), Jorge Garrido, PhD grant fellow, and fellow Samuel
+- **Activity 5 Lead & Consortium Partners:** Prof. Carla Morais (`CIQUP` / `FCUP`, A#5 Lead), Manuel Monte (`FCUP`), Luciano Moreira (`CETAPS` / `FLUP`), plus `IFIMUP`, `ICT`, `CEFT`, and `CONSTRUCT` — **Universidade do Porto**
+- **FAIR & Open Access:** All public documentation and research outputs follow **FAIR** (*Findable, Accessible, Interoperable, Reusable*) and Open Access principles.
+
+### Licensing *(Draft — Confirm Before v1.0 Public Release)*
+- **Fonts (`fonts/`, `vendor/fonts/`):** [SIL Open Font License 1.1 (`OFL-1.1`)](https://scripts.sil.org/OFL)
+- **Code & Web Apps (`index.html`, `styles.css`, `main.js`, `site/`):** [MIT License](https://opensource.org/licenses/MIT)
+- **Documentation & Educational *Guiões* (`docs/`, `assets/`):** [Creative Commons Attribution 4.0 (`CC BY 4.0`)](https://creativecommons.org/licenses/by/4.0/)
+
+### Funding Acknowledgement
+Developed within **iChem4M — Inovação em Química para Matérias-Primas Críticas** (`NORTE2030-FEDER-02706400`), co-financed by the European Union (**FEDER**) through **Programa Regional do Norte (NORTE 2030)** / **Portugal 2030**.
