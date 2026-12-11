@@ -1,7 +1,8 @@
 /**
  * Khēlē (khele) — Chronological Process Gallery Controller
- * Supports entry search, category pills, simple tag chips, edition mode (curated/bw/all),
- * chronological sorting, single-card entry + contact-sheet rendering, and keyboard lightbox.
+ * Supports entry search (including non-visible per-photo descriptions/tags), category pills,
+ * simple entry tag chips, edition mode (curated/bw/all), chronological sorting,
+ * single-card entry + contact-sheet rendering, and keyboard lightbox.
  */
 
 (() => {
@@ -38,6 +39,12 @@
 
   let visibleFlatItems = [];
   let currentLbIndex = -1;
+
+  function formatPhotoTooltip(photo) {
+    const desc = photo.description || photo.alt || '';
+    const tagsText = (photo.tags || []).map((t) => `#${t}`).join(' ');
+    return tagsText ? `${desc}\n${tagsText}` : desc;
+  }
 
   function getUniqueCategories() {
     const set = new Set();
@@ -140,33 +147,46 @@
     }));
   }
 
-  function entryMatchesFilter(entry, expandedItems) {
+  function entryMatchesFacets(entry) {
     if (STATE.category !== 'All' && entry.category !== STATE.category) {
       return false;
     }
     if (STATE.tag !== 'all' && !(entry.tags || []).includes(STATE.tag)) {
       return false;
     }
-    if (STATE.query.trim()) {
-      const q = STATE.query.trim().toLowerCase();
-      const haystack = [
-        entry.id,
-        entry.title,
-        entry.displayDate,
-        entry.phase,
-        entry.category,
-        entry.eventType,
-        entry.location,
-        entry.summary,
-        (entry.participants || []).join(' '),
-        (entry.tags || []).join(' '),
-        expandedItems.map((i) => i.variants.map((v) => v.label).join(' ')).join(' ')
-      ]
-        .join(' ')
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
     return true;
+  }
+
+  function entryMatchesQuery(entry, expandedItems, q) {
+    const haystack = [
+      entry.id,
+      entry.title,
+      entry.displayDate,
+      entry.phase,
+      entry.category,
+      entry.eventType,
+      entry.location,
+      entry.summary,
+      (entry.participants || []).join(' '),
+      (entry.tags || []).join(' '),
+      expandedItems.map((i) => i.variants.map((v) => v.label).join(' ')).join(' ')
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
+  }
+
+  function photoMatchesQuery(item, q) {
+    const haystack = [
+      item.photo.index,
+      item.photo.alt || '',
+      item.photo.description || '',
+      (item.photo.tags || []).join(' '),
+      item.variants.map((v) => v.label).join(' ')
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
   }
 
   function renderFeed() {
@@ -184,15 +204,29 @@
       return sum + entry.photos.reduce((s, p) => s + expandPhotoByEdition(entry, p).length, 0);
     }, 0);
 
+    const q = STATE.query.trim().toLowerCase();
     let matchedEntriesCount = 0;
 
     sortedEntries.forEach((entry) => {
+      if (!entryMatchesFacets(entry)) return;
+
       const expanded = [];
       entry.photos.forEach((p) => {
         expandPhotoByEdition(entry, p).forEach((item) => expanded.push(item));
       });
 
-      if (!expanded.length || !entryMatchesFilter(entry, expanded)) return;
+      if (!expanded.length) return;
+
+      let photosToRender = expanded;
+      if (q) {
+        const photoHits = expanded.filter((item) => photoMatchesQuery(item, q));
+        if (photoHits.length) {
+          photosToRender = photoHits;
+        } else if (!entryMatchesQuery(entry, expanded, q)) {
+          return;
+        }
+      }
+
       matchedEntriesCount += 1;
 
       const article = document.createElement('article');
@@ -242,14 +276,14 @@
       const bar = document.createElement('div');
       bar.className = 'entry-gallery-bar';
       bar.innerHTML = `
-        <span>${expanded.length} frames</span>
+        <span>${photosToRender.length} frames</span>
         <span>Click any frame to inspect</span>
       `;
 
       const grid = document.createElement('div');
       grid.className = 'photo-grid';
 
-      expanded.forEach((item) => {
+      photosToRender.forEach((item) => {
         const flatIdx = visibleFlatItems.length;
         visibleFlatItems.push(item);
 
@@ -259,12 +293,34 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'photo-trigger';
-        btn.setAttribute('aria-label', `Inspect ${entry.id} frame ${item.photo.index}`);
-        btn.innerHTML = `
-          <img src="${item.displaySrc}" alt="${item.photo.alt}" width="${item.photo.width}" height="${item.photo.height}" loading="lazy">
-          <span class="photo-index-badge">#${item.photo.index}</span>
-          ${item.showBadge ? `<span class="photo-edition-badge">${item.editionLabel}</span>` : ''}
-        `;
+        btn.title = formatPhotoTooltip(item.photo);
+        btn.dataset.description = item.photo.description || '';
+        btn.dataset.tags = (item.photo.tags || []).join(', ');
+        btn.setAttribute('aria-label', `${entry.id} frame #${item.photo.index}: ${item.photo.alt}`);
+
+        const img = document.createElement('img');
+        img.src = item.displaySrc;
+        img.alt = item.photo.alt;
+        img.width = item.photo.width;
+        img.height = item.photo.height;
+        img.loading = 'lazy';
+        img.dataset.description = item.photo.description || '';
+        img.dataset.tags = (item.photo.tags || []).join(', ');
+
+        const idxBadge = document.createElement('span');
+        idxBadge.className = 'photo-index-badge';
+        idxBadge.textContent = `#${item.photo.index}`;
+
+        btn.appendChild(img);
+        btn.appendChild(idxBadge);
+
+        if (item.showBadge) {
+          const edBadge = document.createElement('span');
+          edBadge.className = 'photo-edition-badge';
+          edBadge.textContent = item.editionLabel;
+          btn.appendChild(edBadge);
+        }
+
         btn.addEventListener('click', () => openLightbox(flatIdx));
 
         tile.appendChild(btn);
@@ -317,6 +373,9 @@
     if (lbImg) {
       lbImg.src = activeSrc;
       lbImg.alt = photo.alt;
+      lbImg.title = formatPhotoTooltip(photo);
+      lbImg.dataset.description = photo.description || '';
+      lbImg.dataset.tags = (photo.tags || []).join(', ');
     }
     if (lbTitle) lbTitle.textContent = `${entry.id} — ${entry.title}`;
     if (lbEdition) {
