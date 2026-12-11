@@ -53,11 +53,12 @@ Alongside the public communication artifact, `Khēlē` investigates **new method
 ```text
 khele/
 ├── index.html      # Public Hub (Dieter Rams / Periodic-Table minimalist layout)
-├── styles.css      # Modernist stylesheet (Supreme font, off-white/carbon/orange)
+├── styles.css      # Modernist stylesheet (IBM Plex Sans Variable, off-white/carbon/orange)
 ├── main.js         # Interactive Periodic REE Strip & Socio-Chemical Trial Console
 ├── README.md       # Repository documentation & project charter
+├── LICENSE         # CC BY-SA 4.0 International legal text (all non-font materials)
 ├── .gitignore      # Excludes macOS clutter, office locks, node/python build caches
-├── fonts/          # Compiled public OpenType 1.9 variable fonts (.ttf, .woff2) & specimens
+├── fonts/          # Compiled public OpenType 1.9 variable fonts, specimens & SIL OFL 1.1 (OFL.txt)
 ├── docs/           # Synthesized findings, methodology notes & citizen-science activity guiões
 ├── site/           # Standalone interactive prototypes (e.g., p5.js font-export & Task 5.3 apps)
 ├── assets/         # Public diagrams, TLC/lab visuals & laser/3D/stencil kit templates
@@ -100,10 +101,9 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 - **Activity 5 Lead & Consortium Partners:** Prof. Carla Morais (`CIQUP` / `FCUP`, A#5 Lead), Manuel Monte (`FCUP`), Luciano Moreira (`CETAPS` / `FLUP`), plus `IFIMUP`, `ICT`, `CEFT`, and `CONSTRUCT` — **Universidade do Porto**
 - **FAIR & Open Access:** All public documentation and research outputs follow **FAIR** (*Findable, Accessible, Interoperable, Reusable*) and Open Access principles.
 
-### Licensing *(Draft — Confirm Before v1.0 Public Release)*
-- **Fonts (`fonts/`, `vendor/fonts/`):** [SIL Open Font License 1.1 (`OFL-1.1`)](https://scripts.sil.org/OFL)
-- **Code & Web Apps (`index.html`, `styles.css`, `main.js`, `site/`):** [MIT License](https://opensource.org/licenses/MIT)
-- **Documentation & Educational *Guiões* (`docs/`, `assets/`):** [Creative Commons Attribution 4.0 (`CC BY 4.0`)](https://creativecommons.org/licenses/by/4.0/)
+### Licensing
+- **Fonts (`fonts/`, `vendor/fonts/`):** [SIL Open Font License 1.1 (`OFL-1.1`)](fonts/OFL.txt) — covers all **Khēlē** typeface builds (`fonts/OFL.txt`, Reserved Font Names `"Khēlē"` / `"Khele"`) and the vendorized **IBM Plex Sans Variable** UI font ([`vendor/fonts/ibm-plex-sans/OFL.txt`](vendor/fonts/ibm-plex-sans/OFL.txt)).
+- **All Other Materials (`index.html`, `styles.css`, `main.js`, `README.md`, `docs/`, `site/`, `assets/`):** [Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`)](LICENSE).
 
 ### Funding Acknowledgement
 Developed within **iChem4M — Inovação em Química para Matérias-Primas Críticas** (`NORTE2030-FEDER-02706400`), co-financed by the European Union (**FEDER**) through **Programa Regional do Norte (NORTE 2030)** / **Portugal 2030**.
