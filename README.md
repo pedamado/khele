@@ -1,6 +1,9 @@
+
 # Khēlē (`khele`)
 
 **Socio-Chemical Variable Typography, Experimental Letterform Trials & AI-Expanded Design Research for iChem4M**
+
+<img width="1920" height="1080" alt="cover" src="https://github.com/user-attachments/assets/5607d756-b167-4c72-ac8a-97145af724aa" />
 
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
