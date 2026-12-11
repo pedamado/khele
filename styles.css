@@ -173,7 +173,14 @@ code {
   border-bottom-color: var(--accent);
 }
 
-.status-pill {
+.header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-pill,
+.header-repo-link {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 500;
@@ -183,6 +190,25 @@ code {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.header-repo-link {
+  border-color: var(--border-strong);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.header-repo-link:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.inline-repo-link {
+  color: var(--accent-text);
+  font-weight: 500;
+  margin-left: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Sections */

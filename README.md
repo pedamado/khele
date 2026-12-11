@@ -2,9 +2,9 @@
 
 **Socio-Chemical Variable Typography, Experimental Letterform Trials & AI-Expanded Design Research for iChem4M**
 
-> **Repository:** `khele` · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
-> **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)  
-> **GitHub Pages Hub:** `https://pedamado.github.io/khele/` *(staged at repository root via `index.html`, `styles.css`, `main.js`)*
+> **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
+> **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
+> **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
 **Suggested GitHub "About" Description:**  
 `Khēlē (khele): socio-chemical OpenType 1.9 variable typography, experimental letterform trials, and AI-expanded FontLab/Python design research translating Rare Earth chelation into public communication tools for iChem4M (NORTE2030).`
@@ -25,7 +25,7 @@ While this repository documents Pedro Amado's individual design-research track, 
 - **i2ADS in iChem4M (15% consortium partner):** Leads the artistic, visual-communication, and participatory design dimensions of **Activity 5 (*Educação, Divulgação e Envolvimento Social*, led by Prof. Carla Morais, CIQUP)**, delivering **Task 5.3** interactive data visualization tools, **Task 5.4** *S+T+ARTS*-inspired co-creation residencies, *Live Creative Labs on Critical Matters*, citizen-science workshops, and the final exhibition/publication.
 - **Pedro Amado's Specific Crossover (`A#2 ↔ A#5.3 / A#5.4`):**
   - **Scientific Immersion — Activity 2 (*Desenvolvimento de novas plataformas quelantes de terras raras*, led by Prof. Alexandra Gaspar & Jorge Garrido, CIQUP):** Accompanying the organic chemistry bench workflow—synthesizing biocompatible, **reversible** carbon-hydrogen chelating ligands designed to capture lanthanides (*lantanídeos*) cleanly through staged protection/deprotection, exact stoichiometry (moles), microwave synthesis, model-metal screening (`Fe`, `Cu` → `Eu` Europium proof of concept), and Thin-Layer Chromatography (TLC / UV / $\text{FeCl}_3$ phenol screening).
-  - **Visual & Interactive Translation — Activity 5.3 (*Desenvolvimento de ferramentas de visualização de dados*, CETAPS, CIQUP, i2ADS: `RC`, Pedro Amado, Pedro Cardoso)** and **Activity 5.4 (*Ciência Cidadã*, with Camila Mangueira, `JL`, Tiago Pinho, Paulo Almeida, plus Luís Nunes in the i2ADS team):** Translating Task 2's chemical logic into a digital variable typeface, interactive data-visualization tools, infographics, and tactile citizen-science kits.
+  - **Visual & Interactive Translation — Activity 5.3 (*Desenvolvimento de ferramentas de visualização de dados*, CETAPS, CIQUP, i2ADS: Rodrigo Carvalho, Pedro Amado, Pedro Cardoso)** and **Activity 5.4 (*Ciência Cidadã*, with Camila Mangueira, `JL`, Tiago Pinho, Paulo Almeida, plus Luís Nunes in the i2ADS team):** Translating Task 2's chemical logic into a digital variable typeface, interactive data-visualization tools, infographics, and tactile citizen-science kits.
 
 ---
 
@@ -72,10 +72,10 @@ Every webfont and third-party library used in the public hub and web prototypes 
 
 ### Publishing with GitHub Pages
 Because `index.html`, `styles.css`, and `main.js` live directly at the repository root with zero build dependencies:
-1. Push the contents of `public/` to `github.com/pedamado/khele`.
+1. Push the contents of `public/` to [github.com/pedamado/khele](https://github.com/pedamado/khele).
 2. In the GitHub repository, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **Deploy from a branch**, choose **`main`** and **`/ (root)`**, then save.
-4. Your hub will go live at `https://pedamado.github.io/khele/`.
+4. Your hub is live at [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/).
 
 ---
 
@@ -96,7 +96,7 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 ## 5. Team, Principles & Acknowledgements
 
 - **Author & Artifact Lead:** Pedro Amado (`FBAUP` / `i2ADS`)
-- **i2ADS Team (WP5):** Pedro Amado (`PA`), Pedro Cardoso (`PC`), Camila Mangueira (`CM`), Tiago Pinho (`TP`), Paulo Almeida (`PAlm`), Luís Nunes (`LPN`), `RC`, `JL`
+- **i2ADS Team (WP5):** Pedro Amado (`PA`), Pedro Cardoso (`PC`), Rodrigo Carvalho (`RC`), Camila Mangueira (`CM`), Tiago Pinho (`TP`), Paulo Almeida (`PAlm`), Luís Nunes (`LPN`), `JL`
 - **Activity 2 Chemistry Collaborators (`CIQUP` / `FCUP`):** Prof. Alexandra Gaspar (Lead), Jorge Garrido, PhD grant fellow, and fellow Samuel
 - **Activity 5 Lead & Consortium Partners:** Prof. Carla Morais (`CIQUP` / `FCUP`, A#5 Lead), Manuel Monte (`FCUP`), Luciano Moreira (`CETAPS` / `FLUP`), plus `IFIMUP`, `ICT`, `CEFT`, and `CONSTRUCT` — **Universidade do Porto**
 - **FAIR & Open Access:** All public documentation and research outputs follow **FAIR** (*Findable, Accessible, Interoperable, Reusable*) and Open Access principles.
