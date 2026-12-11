@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Khēlē (khele) — Chronological Process Gallery Styles
+   Extends ./styles.css (Dieter Rams / Periodic-Table system)
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-nav a.is-current-nav {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.controls-section {
+  background: var(--bg);
+}
+
+.gallery-controls {
+  padding: 1.5rem;
+}
+
+.sort-reset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pill-group,
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-pill,
+.tag-chip {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.tag-chip {
+  font-size: 0.74rem;
+  border-color: var(--border);
+  padding: 0.22rem 0.52rem;
+}
+
+.filter-pill:hover,
+.tag-chip:hover {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+
+.filter-pill.is-active,
+.tag-chip.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.tags-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.gallery-telemetry {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Chronological Log Entries */
+.gallery-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.log-entry {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.log-entry-header {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.log-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-right: 1px solid var(--border);
+  padding-right: 1.25rem;
+}
+
+.log-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.log-date {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.log-phase,
+.log-type,
+.log-location {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.log-phase {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.log-body-col h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.log-summary {
+  margin: 0 0 0.85rem;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
+}
+
+.log-participants {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.log-participants strong {
+  color: var(--ink);
+}
+
+/* Photo Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.photo-card {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: var(--surface-recessed);
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.photo-trigger:hover img {
+  transform: scale(1.02);
+}
+
+.photo-edition-badge {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.45rem;
+  background: rgba(26, 26, 24, 0.86);
+  color: var(--surface);
+  border-radius: var(--radius);
+}
+
+.photo-body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.photo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.photo-cat {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.photo-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.photo-caption {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.mini-tag {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.mini-tag:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.empty-state {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+}
+
+/* Lightbox Dialog */
+.lightbox {
+  border: 1px solid var(--border-strong);
+  padding: 0;
+  max-width: min(1080px, 94vw);
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(26, 26, 24, 0.82);
+}
+
+.lightbox-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.lightbox-media {
+  background: var(--uv-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 66vh;
+  overflow: hidden;
+}
+
+.lightbox-media img {
+  max-width: 100%;
+  max-height: 66vh;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.lightbox-info {
+  padding: 1.15rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.lb-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lb-head-row h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.lb-variants {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lb-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.lb-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.lb-nav {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .log-entry-header {
+    grid-template-columns: 1fr;
+  }
+  .log-meta-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 1rem;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}

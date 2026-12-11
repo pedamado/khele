@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Log &amp; Gallery — Khēlē (khele) | iChem4M</title>
+  <meta name="description" content="Chronological visual process log, laboratory visits, typographic trials, and material experiments for Khēlē (khele) within iChem4M (NORTE2030).">
+  <link rel="stylesheet" href="./vendor/fonts/ibm-plex-sans/ibm-plex-sans.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <script src="./gallery-data.js" defer></script>
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Khēlē project hub">
+        <span class="indicator-dot" aria-hidden="true"></span>
+        <span class="brand-title">Khēlē</span>
+        <span class="brand-meta">khele · χηλή</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html">Hub</a>
+        <a href="./index.html#trials">Trial Console</a>
+        <a href="./gallery.html" class="is-current-nav" aria-current="page">Process Gallery</a>
+        <a href="./index.html#roadmap">Roadmap</a>
+      </nav>
+
+      <div class="header-status">
+        <span class="status-pill">Log · 2026–2028</span>
+        <a class="header-repo-link" href="https://github.com/pedamado/khele" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- GALLERY HERO -->
+    <section class="section hero-section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="periodic-hero-grid">
+          <article class="element-hero-card" aria-label="Process log elemental card">
+            <div class="cell-top">
+              <span class="atomic-num">LOG · 01→</span>
+              <span class="cell-tag">CHRONOLOGY</span>
+            </div>
+            <div class="cell-symbol" aria-hidden="true">Lg</div>
+            <div class="cell-bottom">
+              <p class="cell-name">Process Archive</p>
+              <p class="cell-sub">Labs · Trials · Workshops</p>
+              <p class="cell-metrics"><strong>28</strong> Optimized WebP Frames</p>
+            </div>
+          </article>
+
+          <div class="hero-copy">
+            <p class="eyebrow">Khēlē (khele) · Visual Research Chronicle</p>
+            <h1 id="gallery-title">Chronological process log &amp; field gallery.</h1>
+            <p class="lead">
+              A living documentary record of lab inductions, chemical synthesis walkthroughs, letterform
+              trials, AI-expanded scripting sessions, and citizen-science workshops supporting
+              <strong>iChem4M</strong> (Task 2 → Task 5.3 / 5.4). Filter by category, tag, edition, or keyword.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#controls">Filter Archive</a>
+              <a class="btn btn-secondary" href="./index.html">← Back to Hub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH CONTROLS -->
+    <section id="controls" class="section controls-section" aria-labelledby="controls-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-index">01</span>
+          <div>
+            <h2 id="controls-title">Search, Filter &amp; Sort Archive</h2>
+            <p class="section-desc">
+              Every visual frame is tagged by chemical process, equipment, team member, and research phase.
+            </p>
+          </div>
+        </header>
+
+        <div class="braun-console gallery-controls">
+          <div class="console-controls">
+            <div class="control-block">
+              <label for="gallery-search" class="control-label">01 / Keyword Search</label>
+              <input
+                id="gallery-search"
+                class="text-input"
+                type="search"
+                placeholder="Search e.g. maltol, microwave, Alexandra, solvents, monochrome..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="control-block">
+              <span class="control-label" id="edition-label">02 / Edition View</span>
+              <div class="segmented" role="group" aria-labelledby="edition-label">
+                <button type="button" class="seg-btn is-active" data-edition="curated" aria-pressed="true">Curated (15)</button>
+                <button type="button" class="seg-btn" data-edition="bw" aria-pressed="false">Monochrome (13)</button>
+                <button type="button" class="seg-btn" data-edition="all" aria-pressed="false">All Frames (28)</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label" id="category-label">03 / Category Filter</span>
+              <div id="category-pills" class="pill-group" role="group" aria-labelledby="category-label">
+                <!-- Populated by gallery.js -->
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label" id="sort-label">04 / Chronological Order</span>
+              <div class="sort-reset-row">
+                <div class="segmented" role="group" aria-labelledby="sort-label">
+                  <button type="button" class="seg-btn is-active" data-sort="newest" aria-pressed="true">Newest First</button>
+                  <button type="button" class="seg-btn" data-sort="oldest" aria-pressed="false">Oldest First</button>
+                </div>
+                <button type="button" id="gallery-reset" class="reset-btn">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tags-bar">
+            <span class="control-label">05 / Tags</span>
+            <div id="tag-chips" class="tag-chips" role="group" aria-label="Filter by tag">
+              <!-- Populated by gallery.js -->
+            </div>
+          </div>
+
+          <p id="gallery-telemetry" class="gallery-telemetry" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHRONOLOGICAL FEED -->
+    <section class="section" aria-labelledby="feed-title">
+      <div class="container">
+        <h2 id="feed-title" class="visually-hidden">Chronological Log Entries</h2>
+        <div id="gallery-feed" class="gallery-feed">
+          <!-- Rendered by gallery.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACCESSIBLE LIGHTBOX -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+    <div class="lightbox-frame">
+      <div class="lightbox-top">
+        <span id="lb-meta" class="bay-tag"></span>
+        <button type="button" id="lb-close" class="reset-btn" aria-label="Close image preview">Close (Esc)</button>
+      </div>
+
+      <div class="lightbox-media">
+        <img id="lb-img" src="" alt="">
+      </div>
+
+      <div class="lightbox-info">
+        <div class="lb-head-row">
+          <h3 id="lb-title"></h3>
+          <div id="lb-variants" class="lb-variants" role="group" aria-label="Image color editions"></div>
+        </div>
+        <p id="lb-caption" class="lb-caption"></p>
+        <div class="lb-foot-row">
+          <div id="lb-tags" class="card-tags"></div>
+          <div class="lb-nav">
+            <button type="button" id="lb-prev" class="btn btn-secondary">← Previous</button>
+            <button type="button" id="lb-next" class="btn btn-secondary">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">
+          <span class="indicator-dot" aria-hidden="true"></span>
+          <strong>Khēlē (khele)</strong> — Pedro Amado · FBAUP / i2ADS
+        </p>
+        <p class="footer-note">
+          Developed within the i2ADS WP5 team (Pedro Amado, Pedro Cardoso, Rodrigo Carvalho, Camila Mangueira,
+          Tiago Pinho, Paulo Almeida, Luís Nunes, JL) in collaboration with CIQUP Task 2 (Prof. Alexandra Gaspar,
+          Jorge Garrido) and Task 5 Lead (Prof. Carla Morais), CETAPS, IFIMUP, ICT, CEFT &amp; CONSTRUCT —
+          Universidade do Porto.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Repository:</strong> <a href="https://github.com/pedamado/khele" target="_blank" rel="noopener noreferrer">github.com/pedamado/khele</a></p>
+        <p><strong>Hub:</strong> <a href="./index.html">pedamado.github.io/khele/</a></p>
+        <p><strong>Operation:</strong> NORTE2030-FEDER-02706400 (iChem4M)</p>
+        <p><strong>Licenses:</strong> <a href="./fonts/OFL.txt">SIL OFL 1.1</a> (Fonts) · <a href="./LICENSE">CC BY-SA 4.0</a> (All Other Materials)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

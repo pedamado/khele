@@ -7,6 +7,7 @@
 
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
+> **Process Log & Gallery:** [https://pedamado.github.io/khele/gallery.html](https://pedamado.github.io/khele/gallery.html) *(chronological, searchable visual archive)*  
 > **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
 **Suggested GitHub "About" Description:**  
@@ -55,17 +56,22 @@ Alongside the public communication artifact, `Khēlē` investigates **new method
 
 ```text
 khele/
-├── index.html      # Public Hub (Dieter Rams / Periodic-Table minimalist layout)
-├── styles.css      # Modernist stylesheet (IBM Plex Sans Variable, off-white/carbon/orange)
-├── main.js         # Interactive Periodic REE Strip & Socio-Chemical Trial Console
-├── README.md       # Repository documentation & project charter
-├── LICENSE         # CC BY-SA 4.0 International legal text (all non-font materials)
-├── .gitignore      # Excludes macOS clutter, office locks, node/python build caches
-├── fonts/          # Compiled public OpenType 1.9 variable fonts, specimens & SIL OFL 1.1 (OFL.txt)
-├── docs/           # Synthesized findings, methodology notes & citizen-science activity guiões
-├── site/           # Standalone interactive prototypes (e.g., p5.js font-export & Task 5.3 apps)
-├── assets/         # Public diagrams, TLC/lab visuals & laser/3D/stencil kit templates
-└── vendor/         # Locally vendorized webfonts & third-party JS/CSS libraries (zero external CDNs)
+├── index.html          # Public Hub (Dieter Rams / Periodic-Table minimalist layout)
+├── styles.css          # Modernist stylesheet (IBM Plex Sans Variable, off-white/carbon/orange)
+├── main.js             # Interactive Periodic REE Strip & Socio-Chemical Trial Console
+├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
+├── gallery.css         # Gallery grid, filter bar & accessible lightbox styles
+├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 28 WebPs)
+├── gallery.js          # Search, category/tag/edition filtering, sorting & lightbox controller
+├── README.md           # Repository documentation & project charter
+├── LICENSE             # CC BY-SA 4.0 International legal text (all non-font materials)
+├── .gitignore          # Excludes macOS clutter, office locks, node/python build caches
+├── fonts/              # Compiled public OpenType 1.9 variable fonts, specimens & SIL OFL 1.1 (OFL.txt)
+├── docs/               # Synthesized findings, methodology notes & citizen-science activity guiões
+├── site/               # Standalone interactive prototypes (e.g., p5.js font-export & Task 5.3 apps)
+├── assets/             # Public diagrams, WebP process gallery & laser/3D/stencil templates
+│   └── gallery/        # Chronological optimized WebP archives (<= 1920x1080)
+└── vendor/             # Locally vendorized webfonts & third-party JS/CSS libraries (zero external CDNs)
 ```
 
 ### Zero-CDN Vendorization Policy
