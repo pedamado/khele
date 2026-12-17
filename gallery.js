@@ -1,8 +1,8 @@
 /**
  * Khēlē (khele) — Chronological Process Gallery Controller
- * Supports entry search (including non-visible per-photo descriptions/tags), category pills,
- * simple entry tag chips, edition mode (curated/bw/all), chronological sorting,
- * single-card entry + contact-sheet rendering, and keyboard lightbox.
+ * Supports multi-term search across non-visible per-photo metadata (people, processes,
+ * techniques, machines, tags, descriptions), category pills, simple entry tag chips,
+ * edition mode (curated/bw/all), chronological sorting, single-card rendering, and lightbox.
  */
 
 (() => {
@@ -40,10 +40,39 @@
   let visibleFlatItems = [];
   let currentLbIndex = -1;
 
+  function normalizeText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
   function formatPhotoTooltip(photo) {
+    const lines = [];
     const desc = photo.description || photo.alt || '';
-    const tagsText = (photo.tags || []).map((t) => `#${t}`).join(' ');
-    return tagsText ? `${desc}\n${tagsText}` : desc;
+    if (desc) lines.push(desc);
+    if (photo.people && photo.people.length) {
+      lines.push(`People: ${photo.people.join(', ')}`);
+    }
+    if (photo.processes && photo.processes.length) {
+      lines.push(`Process: ${photo.processes.join(', ')}`);
+    }
+    if (photo.machines && photo.machines.length) {
+      lines.push(`Equipment: ${photo.machines.join(', ')}`);
+    }
+    if (photo.tags && photo.tags.length) {
+      lines.push(photo.tags.map((t) => `#${t}`).join(' '));
+    }
+    return lines.join('\n');
+  }
+
+  function applyPhotoMetaAttributes(el, photo) {
+    if (!el || !photo) return;
+    el.dataset.description = photo.description || '';
+    el.dataset.people = (photo.people || []).join(', ');
+    el.dataset.processes = (photo.processes || []).join(', ');
+    el.dataset.machines = (photo.machines || []).join(', ');
+    el.dataset.tags = (photo.tags || []).join(', ');
   }
 
   function getUniqueCategories() {
@@ -157,8 +186,8 @@
     return true;
   }
 
-  function entryMatchesQuery(entry, expandedItems, q) {
-    const haystack = [
+  function entryMatchesQuery(entry, expandedItems, tokens) {
+    const haystack = normalizeText([
       entry.id,
       entry.title,
       entry.displayDate,
@@ -170,23 +199,22 @@
       (entry.participants || []).join(' '),
       (entry.tags || []).join(' '),
       expandedItems.map((i) => i.variants.map((v) => v.label).join(' ')).join(' ')
-    ]
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(q);
+    ].join(' '));
+    return tokens.every((t) => haystack.includes(t));
   }
 
-  function photoMatchesQuery(item, q) {
-    const haystack = [
+  function photoMatchesQuery(item, tokens) {
+    const haystack = normalizeText([
       item.photo.index,
       item.photo.alt || '',
       item.photo.description || '',
+      (item.photo.people || []).join(' '),
+      (item.photo.processes || []).join(' '),
+      (item.photo.machines || []).join(' '),
       (item.photo.tags || []).join(' '),
       item.variants.map((v) => v.label).join(' ')
-    ]
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(q);
+    ].join(' '));
+    return tokens.every((t) => haystack.includes(t));
   }
 
   function renderFeed() {
@@ -204,7 +232,7 @@
       return sum + entry.photos.reduce((s, p) => s + expandPhotoByEdition(entry, p).length, 0);
     }, 0);
 
-    const q = STATE.query.trim().toLowerCase();
+    const tokens = normalizeText(STATE.query).trim().split(/\s+/).filter(Boolean);
     let matchedEntriesCount = 0;
 
     sortedEntries.forEach((entry) => {
@@ -218,11 +246,11 @@
       if (!expanded.length) return;
 
       let photosToRender = expanded;
-      if (q) {
-        const photoHits = expanded.filter((item) => photoMatchesQuery(item, q));
+      if (tokens.length) {
+        const photoHits = expanded.filter((item) => photoMatchesQuery(item, tokens));
         if (photoHits.length) {
           photosToRender = photoHits;
-        } else if (!entryMatchesQuery(entry, expanded, q)) {
+        } else if (!entryMatchesQuery(entry, expanded, tokens)) {
           return;
         }
       }
@@ -294,8 +322,7 @@
         btn.type = 'button';
         btn.className = 'photo-trigger';
         btn.title = formatPhotoTooltip(item.photo);
-        btn.dataset.description = item.photo.description || '';
-        btn.dataset.tags = (item.photo.tags || []).join(', ');
+        applyPhotoMetaAttributes(btn, item.photo);
         btn.setAttribute('aria-label', `${entry.id} frame #${item.photo.index}: ${item.photo.alt}`);
 
         const img = document.createElement('img');
@@ -304,8 +331,7 @@
         img.width = item.photo.width;
         img.height = item.photo.height;
         img.loading = 'lazy';
-        img.dataset.description = item.photo.description || '';
-        img.dataset.tags = (item.photo.tags || []).join(', ');
+        applyPhotoMetaAttributes(img, item.photo);
 
         const idxBadge = document.createElement('span');
         idxBadge.className = 'photo-index-badge';
@@ -374,8 +400,7 @@
       lbImg.src = activeSrc;
       lbImg.alt = photo.alt;
       lbImg.title = formatPhotoTooltip(photo);
-      lbImg.dataset.description = photo.description || '';
-      lbImg.dataset.tags = (photo.tags || []).join(', ');
+      applyPhotoMetaAttributes(lbImg, photo);
     }
     if (lbTitle) lbTitle.textContent = `${entry.id} — ${entry.title}`;
     if (lbEdition) {

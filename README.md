@@ -94,7 +94,8 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 | :--- | :--- |
 | **Oct – Dec 2026 *(Current)*** | CIQUP lab accompaniment (`A#2`), modular letterform trials (`v0.1-Fe`), AI + FontLab/Python scripting experiments, and GitHub Hub setup |
 | **Oct 2026 – Jun 2027** | Data verification & treatment (`A#1.4`, `A#2`, `A#5.2`) feeding data-driven typographic behaviors |
-| **30 March 2027 *(M24)*** | **Task 5.3 Milestone:** Interactive data visualization piece & online tools integrated on the iChem4M website |
+| **30 March 2027 *(M24)*** | **Task 5.3 Milestone & iChem4M Critical Materials Symposium:** 1-day symposium led by PI Prof. Luís Belchior Santos; FBAUP/i2ADS status update (*ponto de situação*), visualizations, or barebones proof-of-concept demo alongside Task 5.3 online data-visualization tools |
+| **19 – 26 May 2027** | **Unfolding Technical Objects (2nd Ed. — FBAUP):** iChem4M exhibition & seminar on the language and materiality of technical objects and associated processes ([1st ed.](https://www.up.pt/philme/uto/)) + student poster call promoted with **MDGPE** |
 | **Apr – Oct 2027** | *Live Creative Labs on Critical Matters* (`Apr–Jul 2027`), Summer Residency & Citizen Science Workshops (`Jun–Oct 2027`) |
 | **Aug 2027 – Feb 2028** | Peer-reviewed Open Access papers & international conference communications |
 | **Jan 2028** | *iChem4M Day* — consortium-wide open R&D showcase |

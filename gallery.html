@@ -74,65 +74,74 @@
     <!-- FILTER & SEARCH CONTROLS -->
     <section id="controls" class="section controls-section" aria-labelledby="controls-title">
       <div class="container">
-        <header class="section-header">
-          <span class="section-index">01</span>
-          <div>
-            <h2 id="controls-title">Search, Filter &amp; Sort Archive</h2>
-            <p class="section-desc">
-              Browse chronological process entries by keyword, category, tag, or photo edition.
-            </p>
-          </div>
-        </header>
-
         <div class="braun-console gallery-controls">
-          <div class="console-controls">
-            <div class="control-block">
-              <label for="gallery-search" class="control-label">01 / Keyword Search</label>
-              <input
-                id="gallery-search"
-                class="text-input"
-                type="search"
-                placeholder="Search log entries e.g. lab visit, chelation, synthesis, Alexandra, monochrome..."
-                autocomplete="off"
+          <div class="filter-bar-header">
+            <div class="filter-bar-left">
+              <button
+                type="button"
+                id="toggle-gallery-filters"
+                class="filter-toggle-btn"
+                aria-expanded="false"
+                aria-controls="gallery-filter-panel"
               >
+                <span class="section-index" aria-hidden="true">01</span>
+                <span id="controls-title" class="filter-toggle-label">Show Filters &amp; Search</span>
+                <span id="gallery-filter-badge" class="filter-active-badge" hidden>0 active</span>
+                <span class="filter-chev" aria-hidden="true">▾</span>
+              </button>
+              <button type="button" id="gallery-quick-reset" class="reset-btn" hidden>Reset Filters</button>
             </div>
+            <p id="gallery-telemetry" class="gallery-telemetry" aria-live="polite"></p>
+          </div>
 
-            <div class="control-block">
-              <span class="control-label" id="edition-label">02 / Edition View</span>
-              <div class="segmented" role="group" aria-labelledby="edition-label">
-                <button type="button" class="seg-btn is-active" data-edition="curated" aria-pressed="true">Curated (13)</button>
-                <button type="button" class="seg-btn" data-edition="bw" aria-pressed="false">Monochrome (10)</button>
-                <button type="button" class="seg-btn" data-edition="all" aria-pressed="false">All Frames (23)</button>
+          <div id="gallery-filter-panel" class="gallery-filter-panel" hidden>
+            <div class="console-controls">
+              <div class="control-block">
+                <label for="gallery-search" class="control-label">01 / Keyword Search</label>
+                <input
+                  id="gallery-search"
+                  class="text-input"
+                  type="search"
+                  placeholder="Search people, processes, techniques, machines e.g. Alexandra, Samuel, reflux, microwave, funnel..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="control-block">
+                <span class="control-label" id="edition-label">02 / Edition View</span>
+                <div class="segmented" role="group" aria-labelledby="edition-label">
+                  <button type="button" class="seg-btn is-active" data-edition="curated" aria-pressed="true">Curated (13)</button>
+                  <button type="button" class="seg-btn" data-edition="bw" aria-pressed="false">Monochrome (10)</button>
+                  <button type="button" class="seg-btn" data-edition="all" aria-pressed="false">All Frames (23)</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <span class="control-label" id="category-label">03 / Category Filter</span>
+                <div id="category-pills" class="pill-group" role="group" aria-labelledby="category-label">
+                  <!-- Populated by gallery.js -->
+                </div>
+              </div>
+
+              <div class="control-block">
+                <span class="control-label" id="sort-label">04 / Chronological Order</span>
+                <div class="sort-reset-row">
+                  <div class="segmented" role="group" aria-labelledby="sort-label">
+                    <button type="button" class="seg-btn is-active" data-sort="newest" aria-pressed="true">Newest First</button>
+                    <button type="button" class="seg-btn" data-sort="oldest" aria-pressed="false">Oldest First</button>
+                  </div>
+                  <button type="button" id="gallery-reset" class="reset-btn">Reset Filters</button>
+                </div>
               </div>
             </div>
 
-            <div class="control-block">
-              <span class="control-label" id="category-label">03 / Category Filter</span>
-              <div id="category-pills" class="pill-group" role="group" aria-labelledby="category-label">
+            <div class="tags-bar">
+              <span class="control-label">05 / Tags</span>
+              <div id="tag-chips" class="tag-chips" role="group" aria-label="Filter by tag">
                 <!-- Populated by gallery.js -->
               </div>
             </div>
-
-            <div class="control-block">
-              <span class="control-label" id="sort-label">04 / Chronological Order</span>
-              <div class="sort-reset-row">
-                <div class="segmented" role="group" aria-labelledby="sort-label">
-                  <button type="button" class="seg-btn is-active" data-sort="newest" aria-pressed="true">Newest First</button>
-                  <button type="button" class="seg-btn" data-sort="oldest" aria-pressed="false">Oldest First</button>
-                </div>
-                <button type="button" id="gallery-reset" class="reset-btn">Reset Filters</button>
-              </div>
-            </div>
           </div>
-
-          <div class="tags-bar">
-            <span class="control-label">05 / Tags</span>
-            <div id="tag-chips" class="tag-chips" role="group" aria-label="Filter by tag">
-              <!-- Populated by gallery.js -->
-            </div>
-          </div>
-
-          <p id="gallery-telemetry" class="gallery-telemetry" aria-live="polite"></p>
         </div>
       </div>
     </section>
