@@ -8,7 +8,7 @@
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
 > **Phase 01 Concepts (C01–C05):** [https://pedamado.github.io/khele/#concepts](https://pedamado.github.io/khele/#concepts) *(Periodic Concept Map + 5 dedicated internal concept pages)*  
-> **SoTA Catalog (518) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard](https://pedamado.github.io/khele/sota/concept-board.html)  
+> **SoTA Catalog (519) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard](https://pedamado.github.io/khele/sota/concept-board.html)  
 > **Process Log & Gallery:** [https://pedamado.github.io/khele/gallery.html](https://pedamado.github.io/khele/gallery.html) *(chronological, searchable visual archive)*  
 > **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
@@ -70,11 +70,11 @@ khele/
 │   ├── concepts.css    # Shared concept-page layout, periodic pager, moodboard & sketch placeholder styles
 │   ├── moodboards-data.js  # Baked SoTA moodboard JSON bridge (populated from concept-board.html exports)
 │   └── concept-page.js # Renders baked per-concept moodboards or structured awaiting-curation placeholders
-├── sota/               # Published 518-entry Visual State of the Art & Spatial Concept Pinboard
+├── sota/               # Published 519-entry Visual State of the Art & Spatial Concept Pinboard
 │   ├── sota-catalog.html   # Searchable, filterable (C01–C05) visual & table catalog
 │   ├── concept-board.html  # Interactive per-concept (C01–C05) moodboard with scales, doodles & strings
 │   ├── sota-catalog.csv    # Master open CSV export
-│   └── sota-catalog-thumbs/ # 518 offline WebP specimen thumbnails
+│   └── sota-catalog-thumbs/ # 519 offline WebP specimen thumbnails
 ├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
 ├── gallery.css         # Gallery grid, filter bar & accessible lightbox styles
 ├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 23 WebPs)
@@ -121,8 +121,9 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 
 ## 5. Team, Principles & Acknowledgements
 
-- **Author & Artifact Lead:** Pedro Amado (`FBAUP` / `i2ADS`)
-- **i2ADS Team (WP5):** Pedro Amado (`PA`), Pedro Cardoso (`PC`), Rodrigo Carvalho (`RC`), Camila Mangueira (`CM`), Tiago Pinho (`TP`), Paulo Almeida (`PAlm`), Luís Nunes (`LPN`), `JL`
+- **Author & Artifact Lead:** Pedro Amado (`FBAUP` / `i2ADS` — strictly author of `C01`–`C03`, with `C01` adhering to the initial `08 Jan 2026` proposal *Rare Elements Variable Type – A Tipografia como Reação Sócio-Química*)
+- **i2ADS Team (WP5) & Concept Co-Developers:** Pedro Amado (`PA`), Pedro Cardoso (`PC`), Rodrigo Carvalho (`RC`), Camila Mangueira (`CM` — proposer of `C05`, co-developer of `C04`), Tiago Pinho (`TP`), Paulo Almeida (`PAlm`), Luís Nunes (`LPN`), `JL`, and external collaborator **Fabrício Fava** (proposer of `C04`, co-developer of `C05`; expected to join the i2ADS team officially)
+- **AI Assistance & Provenance:** All Phase 01 concepts (`C01`–`C05`), documentation, and interactive tools are developed with **Antigravity (Gemini 4 Neon)** AI assistance, preserving explicit creation/update dates and human/agent attribution (`Last updated: 17 Dec 2026`).
 - **Activity 2 Chemistry Collaborators (`CIQUP` / `FCUP`):** Prof. Alexandra Gaspar (Lead), Jorge Garrido, PhD grant fellow, and fellow Samuel
 - **Activity 5 Lead & Consortium Partners:** Prof. Carla Morais (`CIQUP` / `FCUP`, A#5 Lead), Manuel Monte (`FCUP`), Luciano Moreira (`CETAPS` / `FLUP`), plus `IFIMUP`, `ICT`, `CEFT`, and `CONSTRUCT` — **Universidade do Porto**
 - **FAIR & Open Access:** All public documentation and research outputs follow **FAIR** (*Findable, Accessible, Interoperable, Reusable*) and Open Access principles.
