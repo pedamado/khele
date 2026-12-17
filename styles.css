@@ -173,6 +173,12 @@ code {
   border-bottom-color: var(--accent);
 }
 
+.site-nav a.is-current-nav {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--ink);
+}
+
 .header-status {
   display: inline-flex;
   align-items: center;
@@ -978,7 +984,33 @@ code {
   color: var(--ink);
 }
 
-/* Process Gallery Featured Callout */
+/* Process Gallery & SoTA Featured Callouts */
+.featured-callouts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.featured-callouts-grid .gallery-callout {
+  margin-bottom: 0;
+}
+
+.sota-callout {
+  border-left-color: var(--ink);
+}
+
+.sota-callout:hover {
+  background: var(--surface);
+}
+
+.callout-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 175px;
+}
+
 .gallery-callout {
   display: grid;
   grid-template-columns: 220px 1fr auto;

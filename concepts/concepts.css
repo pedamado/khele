@@ -396,6 +396,37 @@ body[data-concept="C05"] { --concept-accent: #0f9d74; --concept-soft: #ecfdf5; }
   color: var(--ink);
 }
 
+.moodboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.moodboard-bar-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.moodboard-bar-link {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.moodboard-bar-link:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
 /* Rendered Baked Moodboard Canvas (Active once JSON is imported) */
 .baked-board-viewport {
   position: relative;
