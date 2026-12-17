@@ -97,7 +97,7 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 | **30 March 2027 *(M24)*** | **Task 5.3 Milestone & iChem4M Critical Materials Symposium:** 1-day symposium led by PI Prof. Luís Belchior Santos; FBAUP/i2ADS status update (*ponto de situação*), visualizations, or barebones proof-of-concept demo alongside Task 5.3 online data-visualization tools |
 | **19 – 26 May 2027** | **Unfolding Technical Objects (2nd Ed. — FBAUP):** iChem4M exhibition & seminar on the language and materiality of technical objects and associated processes ([1st ed.](https://www.up.pt/philme/uto/)) + student poster call promoted with **MDGPE** |
 | **Apr – Oct 2027** | *Live Creative Labs on Critical Matters* (`Apr–Jul 2027`), Summer Residency & Citizen Science Workshops (`Jun–Oct 2027`) |
-| **Aug 2027 – Feb 2028** | Peer-reviewed Open Access papers & international conference communications |
+| **Aug 2027 – Feb 2028** | **2 Peer-Reviewed Open Access Articles (`RCR08`):** **(1) Processes** (*Expanded Design with AI, Radical Automation & Design by Prototyping*); **(2) Applied Science Communication** (*Deliverable Results in Activation Events & Workshops with Children*) |
 | **Jan 2028** | *iChem4M Day* — consortium-wide open R&D showcase |
 | **31 March 2028 *(M36)*** | **Final Milestone:** Physical & Research Catalogue exhibition + final artistic research publication |
 
