@@ -8,7 +8,7 @@
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
 > **Phase 01 Concepts (C01–C05):** [https://pedamado.github.io/khele/#concepts](https://pedamado.github.io/khele/#concepts) *(Periodic Concept Map + 5 dedicated internal concept pages)*  
-> **SoTA Catalog (519) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard](https://pedamado.github.io/khele/sota/concept-board.html)  
+> **SoTA Catalog (520) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard](https://pedamado.github.io/khele/sota/concept-board.html)  
 > **Process Log & Gallery:** [https://pedamado.github.io/khele/gallery.html](https://pedamado.github.io/khele/gallery.html) *(chronological, searchable visual archive)*  
 > **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
@@ -70,11 +70,11 @@ khele/
 │   ├── concepts.css    # Shared concept-page layout, periodic pager, moodboard & sketch placeholder styles
 │   ├── moodboards-data.js  # Baked SoTA moodboard JSON bridge (populated from concept-board.html exports)
 │   └── concept-page.js # Renders baked per-concept moodboards or structured awaiting-curation placeholders
-├── sota/               # Published 519-entry Visual State of the Art & Spatial Concept Pinboard
+├── sota/               # Published 520-entry Visual State of the Art & Spatial Concept Pinboard
 │   ├── sota-catalog.html   # Searchable, filterable (C01–C05) visual & table catalog
 │   ├── concept-board.html  # Interactive per-concept (C01–C05) moodboard with scales, doodles & strings
 │   ├── sota-catalog.csv    # Master open CSV export
-│   └── sota-catalog-thumbs/ # 519 offline WebP specimen thumbnails
+│   └── sota-catalog-thumbs/ # 520 offline WebP specimen thumbnails
 ├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
 ├── gallery.css         # Gallery grid, filter bar & accessible lightbox styles
 ├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 23 WebPs)
