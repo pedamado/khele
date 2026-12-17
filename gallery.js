@@ -15,6 +15,12 @@
   const tagChipsEl = document.getElementById('tag-chips');
   const telemetryEl = document.getElementById('gallery-telemetry');
   const resetBtn = document.getElementById('gallery-reset');
+  const toggleFiltersBtn = document.getElementById('toggle-gallery-filters');
+  const toggleFiltersLabel = document.getElementById('controls-title');
+  const filterPanel = document.getElementById('gallery-filter-panel');
+  const filterBadge = document.getElementById('gallery-filter-badge');
+  const quickResetBtn = document.getElementById('gallery-quick-reset');
+  const filterArchiveLink = document.querySelector('a[href="#controls"]');
   const editionBtns = document.querySelectorAll('[data-edition]');
   const sortBtns = document.querySelectorAll('[data-sort]');
 
@@ -376,6 +382,34 @@
     if (telemetryEl) {
       telemetryEl.textContent = `Showing ${visibleFlatItems.length} of ${totalPossible} frames across ${matchedEntriesCount} chronological log ${matchedEntriesCount === 1 ? 'entry' : 'entries'}.`;
     }
+
+    updateFilterBadge();
+  }
+
+  function setFilterPanelOpen(isOpen) {
+    if (!filterPanel || !toggleFiltersBtn) return;
+    filterPanel.hidden = !isOpen;
+    toggleFiltersBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (toggleFiltersLabel) {
+      toggleFiltersLabel.textContent = isOpen ? 'Hide Filters & Search' : 'Show Filters & Search';
+    }
+  }
+
+  function updateFilterBadge() {
+    let activeCount = 0;
+    if (STATE.query.trim()) activeCount += 1;
+    if (STATE.category !== 'All') activeCount += 1;
+    if (STATE.tag !== 'all') activeCount += 1;
+    if (STATE.edition !== 'curated') activeCount += 1;
+    if (STATE.sort !== 'newest') activeCount += 1;
+
+    if (filterBadge) {
+      filterBadge.hidden = activeCount === 0;
+      filterBadge.textContent = `${activeCount} active`;
+    }
+    if (quickResetBtn) {
+      quickResetBtn.hidden = activeCount === 0;
+    }
   }
 
   function openLightbox(idx) {
@@ -480,6 +514,13 @@
   });
 
   if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+  if (quickResetBtn) quickResetBtn.addEventListener('click', resetFilters);
+  if (toggleFiltersBtn && filterPanel) {
+    toggleFiltersBtn.addEventListener('click', () => setFilterPanelOpen(filterPanel.hidden));
+  }
+  if (filterArchiveLink && filterPanel) {
+    filterArchiveLink.addEventListener('click', () => setFilterPanelOpen(true));
+  }
   if (lbClose) lbClose.addEventListener('click', () => lightbox.close());
   if (lbPrev) {
     lbPrev.addEventListener('click', () => {
