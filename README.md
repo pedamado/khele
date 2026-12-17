@@ -7,6 +7,7 @@
 
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
+> **Phase 01 Concepts (C01–C05):** [https://pedamado.github.io/khele/#concepts](https://pedamado.github.io/khele/#concepts) *(Periodic Concept Map + 5 dedicated internal concept pages)*  
 > **Process Log & Gallery:** [https://pedamado.github.io/khele/gallery.html](https://pedamado.github.io/khele/gallery.html) *(chronological, searchable visual archive)*  
 > **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
@@ -56,9 +57,18 @@ Alongside the public communication artifact, `Khēlē` investigates **new method
 
 ```text
 khele/
-├── index.html          # Public Hub (Dieter Rams / Periodic-Table minimalist layout)
+├── index.html          # Public Hub (Dieter Rams / Periodic-Table minimalist layout + C01–C05 Periodic Map)
 ├── styles.css          # Modernist stylesheet (IBM Plex Sans Variable, off-white/carbon/orange)
 ├── main.js             # Interactive Periodic REE Strip & Socio-Chemical Trial Console
+├── concepts/           # Phase 01 Ideation: 5 dedicated concept pages (C01–C05) + variants, precedents & placeholders
+│   ├── c01.html        # C01 · Living Word-Molecules (Group IVA · Covalent Kinetics)
+│   ├── c02.html        # C02 · Element-Synthesis Stencil Foundry (Group VIA · Atom Economy)
+│   ├── c03.html        # C03 · Molecular Loom / Life-Chelate (Group VIIA · Reactive Media)
+│   ├── c04.html        # C04 · Depleting Fount / Re-Printed Matter (d-Block · Scarcity × Karel Martens)
+│   ├── c05.html        # C05 · CPK Chroma-Block / 3D Kit (f-Block · CPK × 1→30→80 Citizen Science)
+│   ├── concepts.css    # Shared concept-page layout, periodic pager, moodboard & sketch placeholder styles
+│   ├── moodboards-data.js  # Baked SoTA moodboard JSON bridge (populated from concept-board.html exports)
+│   └── concept-page.js # Renders baked per-concept moodboards or structured awaiting-curation placeholders
 ├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
 ├── gallery.css         # Gallery grid, filter bar & accessible lightbox styles
 ├── gallery-data.js     # Chronological gallery entries (LOG-01 CIQUP Lab Visit, 23 WebPs)

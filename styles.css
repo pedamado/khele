@@ -1029,8 +1029,207 @@ code {
   color: var(--ink-muted);
 }
 
+/* Phase 01 Periodic Concept Map (Organic Chemistry Group Columns) */
+.phase-synopsis-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 1.25rem;
+}
+
+.phase-synopsis-bar > div {
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.syn-k {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.syn-v {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.swatch-c01 { background: #1a1a18; border-color: #1a1a18; }
+.swatch-c02 { background: #ea580c; border-color: #ea580c; }
+.swatch-c03 { background: #2563eb; border-color: #2563eb; }
+.swatch-c04 { background: #a8431b; border-color: #a8431b; }
+.swatch-c05 { background: #0f9d74; border-color: #0f9d74; }
+
+.concept-periodic-table {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.concept-group {
+  --group-color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.concept-group[data-concept="C01"] { --group-color: #1a1a18; }
+.concept-group[data-concept="C02"] { --group-color: #ea580c; }
+.concept-group[data-concept="C03"] { --group-color: #2563eb; }
+.concept-group[data-concept="C04"] { --group-color: #a8431b; }
+.concept-group[data-concept="C05"] { --group-color: #0f9d74; }
+
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--group-color);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.group-num {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.group-fam {
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.concept-element-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--group-color);
+  padding: 1rem;
+  text-decoration: none;
+  min-height: 278px;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.concept-element-card:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(26, 26, 24, 0.08);
+}
+
+.valence-dots {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--group-color);
+  line-height: 1;
+}
+
+.concept-sym {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0.65rem 0 0.55rem;
+  color: var(--ink);
+}
+
+.concept-name {
+  margin: 0 0 0.45rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.concept-brief {
+  margin: 0 0 0.9rem;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.concept-cta {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  letter-spacing: 0.01em;
+}
+
+.isotope-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding-inline-start: 0.55rem;
+  border-inline-start: 2px dashed var(--border);
+}
+
+.isotope-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.48rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--group-color);
+  text-decoration: none;
+  min-block-size: 2.75rem;
+  justify-content: center;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.isotope-tile:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.iso-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--group-color);
+  letter-spacing: 0.03em;
+}
+
+.iso-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
 /* Responsive */
+@media (max-width: 1080px) {
+  .concept-periodic-table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
+  .phase-synopsis-bar {
+    grid-template-columns: 1fr;
+  }
+  .concept-periodic-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .gallery-callout {
     grid-template-columns: 1fr;
   }
@@ -1054,6 +1253,12 @@ code {
 }
 
 @media (max-width: 640px) {
+  .concept-periodic-table {
+    grid-template-columns: 1fr;
+  }
+  .concept-element-card {
+    min-height: auto;
+  }
   .header-status {
     display: none;
   }
