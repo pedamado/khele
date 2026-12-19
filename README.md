@@ -84,7 +84,7 @@ khele/
 ├── LICENSE             # CC BY-SA 4.0 International legal text (all non-font materials)
 ├── .gitignore          # Excludes macOS clutter, office locks, node/python build caches
 ├── fonts/              # Compiled public OpenType 1.9 variable fonts, specimens & SIL OFL 1.1 (OFL.txt)
-├── docs/               # Synthesized findings, Two-Layer Contextual SoTA protocol (`contextual-sota-protocol.md`) & activity guiões
+├── docs/               # Synthesized findings, Two-Layer Contextual SoTA protocol + 6 verified dossiers (`contextual-dossiers/c01..c06`) & guiões
 ├── site/               # Standalone interactive prototypes (e.g., p5.js font-export & Task 5.3 apps)
 ├── assets/             # Public diagrams, WebP process gallery & laser/3D/stencil templates
 │   └── gallery/        # Chronological optimized WebP archives (<= 1920x1080)

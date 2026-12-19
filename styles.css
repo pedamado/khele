@@ -1293,15 +1293,30 @@ code {
   margin-top: 0.65rem;
 }
 
-.protocol-cat-pills span {
+.protocol-cat-pills span,
+.protocol-cat-pills a {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
   color: var(--ink-muted);
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 0.16rem 0.48rem;
+  padding: 0.22rem 0.52rem;
   border-radius: var(--radius);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.protocol-cat-pills a strong {
+  color: var(--ink);
+}
+
+.protocol-cat-pills a:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background: var(--surface-subtle);
 }
 
 @media (max-width: 760px) {

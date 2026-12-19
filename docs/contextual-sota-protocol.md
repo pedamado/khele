@@ -67,14 +67,13 @@ Every contextual concept sweep covers all **9 categories** in **Portuguese and E
 
 ---
 
-## 6. Eligible Concepts Queue (Layer 2 Status)
+## 6. Completed Layer 2 Contextual Dossiers (`2026-12-19` — `C01`–`C06` Verified)
 
-| Concept | Scope | Layer 2 Status | Dedicated Hub Page |
+| Concept | Scope | Layer 2 Status | Markdown Dossier & Hub Page |
 | :-: | :--- | :-: | :--- |
-| **`C01` (`a`–`b`)** | Living Word-Molecules (`calt`/`HOI`/JS) | Protocol Ready · Queued | [`concepts/c01.html`](../concepts/c01.html) |
-| **`C01.c`** | *AlphaBot* / 7-Segment Rotation & Bidirectional Stepper Digital Twin | Protocol Ready · Queued | [`concepts/c01.html#c01-c`](../concepts/c01.html#c01-c) |
-| **`C02`** | Element-Synthesis Stencil Foundry | Protocol Ready · Queued | [`concepts/c02.html`](../concepts/c02.html) |
-| **`C03`** | Molecular Loom / Life-Chelate | Protocol Ready · Queued | [`concepts/c03.html`](../concepts/c03.html) |
-| **`C04` (`.1`–`.3`)** | Depleting Fount / Re-Printed Matter | Protocol Ready · Queued | [`concepts/c04.html`](../concepts/c04.html) |
-| **`C05` (`.1`–`.5`)** | CPK Chroma-Block & `1→30→80` School Kit | Protocol Ready · Queued | [`concepts/c05.html`](../concepts/c05.html) |
-| **`C06` (`a`–`c`)** | Recombinable `calt` Typeface & "Trojan Horse" Foundry | Protocol Ready · Queued | [`concepts/c06.html`](../concepts/c06.html) |
+| **`C01` (`a`–`b`) & `C01.c`** | Living Word-Molecules + *AlphaBot* / 7-Segment Bidirectional Digital Twin | **Verified · 9/9 (`2026-12-19`)** | [`c01-contextual-sota.md`](contextual-dossiers/c01-contextual-sota.md) · [`concepts/c01.html`](../concepts/c01.html#contextual-sota) |
+| **`C02` (`a`–`c`)** | Element-Synthesis Stencil Foundry | **Verified · 9/9 (`2026-12-19`)** | [`c02-contextual-sota.md`](contextual-dossiers/c02-contextual-sota.md) · [`concepts/c02.html`](../concepts/c02.html#contextual-sota) |
+| **`C03` (`a`–`c`)** | Molecular Loom / Life-Chelate | **Verified · 9/9 (`2026-12-19`)** | [`c03-contextual-sota.md`](contextual-dossiers/c03-contextual-sota.md) · [`concepts/c03.html`](../concepts/c03.html#contextual-sota) |
+| **`C04` (`.1`–`.3`)** | Depleting Fount / Re-Printed Matter | **Verified · 9/9 (`2026-12-19`)** | [`c04-contextual-sota.md`](contextual-dossiers/c04-contextual-sota.md) · [`concepts/c04.html`](../concepts/c04.html#contextual-sota) |
+| **`C05` (`.1`–`.5`)** | CPK Chroma-Block & `1→30→80` School Kit | **Verified · 9/9 (`2026-12-19`)** | [`c05-contextual-sota.md`](contextual-dossiers/c05-contextual-sota.md) · [`concepts/c05.html`](../concepts/c05.html#contextual-sota) |
+| **`C06` (`a`–`c`)** | Recombinable `calt` Typeface & "Trojan Horse" Foundry | **Verified · 9/9 (`2026-12-19`)** | [`c06-contextual-sota.md`](contextual-dossiers/c06-contextual-sota.md) · [`concepts/c06.html`](../concepts/c06.html#contextual-sota) |

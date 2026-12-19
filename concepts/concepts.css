@@ -391,6 +391,182 @@ body[data-concept="C06"] { --concept-accent: #6d28d9; --concept-soft: #f5f3ff; }
   color: var(--ink-muted);
 }
 
+/* Layer 2 Verified Contextual Dossier Block */
+.contextual-dossier {
+  margin-top: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--concept-accent, var(--accent));
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.contextual-dossier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.contextual-dossier-head h3 {
+  margin: 0.25rem 0 0.2rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.contextual-dossier-head p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  max-width: 74ch;
+}
+
+.source-badge.is-verified {
+  background: var(--concept-accent, var(--accent));
+  border-color: var(--concept-accent, var(--accent));
+  color: #ffffff;
+}
+
+.axes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.65rem;
+}
+
+.axis-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.axis-card strong {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--concept-accent, var(--accent-text));
+}
+
+.axis-card span {
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.contextual-table-wrap {
+  margin-top: 0;
+}
+
+.contextual-table {
+  font-size: 0.82rem;
+}
+
+.contextual-table td,
+.contextual-table th {
+  padding: 0.62rem 0.75rem;
+}
+
+.analog-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0.16rem 0.42rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.analog-pill.is-direct {
+  background: var(--concept-soft, var(--accent-soft));
+  border-color: var(--concept-accent, var(--accent));
+}
+
+.analog-pill.is-gap {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.synthesis-block h4 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.synthesis-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+
+.synthesis-list li {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.synthesis-list strong {
+  color: var(--ink);
+}
+
+.query-log-details {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.6rem 0.9rem;
+}
+
+.query-log-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  user-select: none;
+}
+
+.query-log-details ul {
+  margin: 0.65rem 0 0.2rem;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.query-log-details li {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.dossier-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+
 /* SoTA Moodboard Visualization Frame (Placeholder & Baked Live Viewer) */
 .moodboard-stage {
   background: var(--surface);
