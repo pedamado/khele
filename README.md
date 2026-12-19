@@ -7,8 +7,8 @@
 
 > **Repository:** [`github.com/pedamado/khele`](https://github.com/pedamado/khele) · **Lead Author:** Pedro Amado ([FBAUP](https://www.up.pt/fbaup/) / [i2ADS](https://i2ads.up.pt/))  
 > **Live GitHub Pages Hub:** [https://pedamado.github.io/khele/](https://pedamado.github.io/khele/) *(deployed from `main` `/ (root)`)*  
-> **Phase 01 Concepts (C01–C05):** [https://pedamado.github.io/khele/#concepts](https://pedamado.github.io/khele/#concepts) *(Periodic Concept Map + 5 dedicated internal concept pages)*  
-> **SoTA Catalog (520) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard](https://pedamado.github.io/khele/sota/concept-board.html)  
+> **Phase 01 Concepts (C01–C06):** [https://pedamado.github.io/khele/#concepts](https://pedamado.github.io/khele/#concepts) *(2-Period Periodic Concept Map + 6 dedicated internal concept pages across 20 sub-variants & articulations, incl. `C01.c` Digital Twin & `C06` `calt` Citizen-Science Foundry)*  
+> **SoTA Catalog (520) &amp; Pinboard:** [SoTA Catalog](https://pedamado.github.io/khele/sota/sota-catalog.html) · [Spatial Concept Pinboard (C01–C06)](https://pedamado.github.io/khele/sota/concept-board.html)  
 > **Process Log & Gallery:** [https://pedamado.github.io/khele/gallery.html](https://pedamado.github.io/khele/gallery.html) *(chronological, searchable visual archive)*  
 > **Project Context:** **iChem4M** — *Inovação em Química para Matérias-Primas Críticas* (`NORTE2030-FEDER-02706400`)
 
@@ -58,21 +58,22 @@ Alongside the public communication artifact, `Khēlē` investigates **new method
 
 ```text
 khele/
-├── index.html          # Public Hub (Dieter Rams / Periodic-Table minimalist layout + C01–C05 Periodic Map)
+├── index.html          # Public Hub (Dieter Rams / Periodic-Table minimalist layout + C01–C06 Periodic Map)
 ├── styles.css          # Modernist stylesheet (IBM Plex Sans Variable, off-white/carbon/orange)
 ├── main.js             # Interactive Periodic REE Strip & Socio-Chemical Trial Console
-├── concepts/           # Phase 01 Ideation: 5 dedicated concept pages (C01–C05) + variants, precedents & placeholders
-│   ├── c01.html        # C01 · Living Word-Molecules (Group IVA · Covalent Kinetics)
+├── concepts/           # Phase 01 Ideation: 6 dedicated concept pages (C01–C06) + variants, precedents & placeholders
+│   ├── c01.html        # C01 · Living Word-Molecules (Group IVA · Covalent Kinetics + C01.c AlphaBot/7-Seg Digital Twin)
 │   ├── c02.html        # C02 · Element-Synthesis Stencil Foundry (Group VIA · Atom Economy)
 │   ├── c03.html        # C03 · Molecular Loom / Life-Chelate (Group VIIA · Reactive Media)
 │   ├── c04.html        # C04 · Depleting Fount / Re-Printed Matter (d-Block · Scarcity × Karel Martens)
 │   ├── c05.html        # C05 · CPK Chroma-Block / 3D Kit (f-Block · CPK × 1→30→80 Citizen Science)
+│   ├── c06.html        # C06 · Recombinable calt Typeface & "Trojan Horse" Foundry (Group IIIA · BBr₃ / calt Compiler)
 │   ├── concepts.css    # Shared concept-page layout, periodic pager, moodboard & sketch placeholder styles
-│   ├── moodboards-data.js  # Baked SoTA moodboard JSON bridge (populated from concept-board.html exports)
+│   ├── moodboards-data.js  # Baked SoTA moodboard JSON bridge (C01–C06, populated from concept-board.html exports)
 │   └── concept-page.js # Renders baked per-concept moodboards or structured awaiting-curation placeholders
 ├── sota/               # Published 520-entry Visual State of the Art & Spatial Concept Pinboard
-│   ├── sota-catalog.html   # Searchable, filterable (C01–C05) visual & table catalog
-│   ├── concept-board.html  # Interactive per-concept (C01–C05) moodboard with scales, doodles & strings
+│   ├── sota-catalog.html   # Searchable, filterable (C01–C06) visual & table catalog
+│   ├── concept-board.html  # Interactive per-concept (C01–C06) moodboard with scales, doodles & strings
 │   ├── sota-catalog.csv    # Master open CSV export
 │   └── sota-catalog-thumbs/ # 520 offline WebP specimen thumbnails
 ├── gallery.html        # Chronological Process Log & Searchable Visual Gallery
@@ -108,7 +109,7 @@ Because `index.html`, `styles.css`, and `main.js` live directly at the repositor
 
 | Milestone / Window | Scope |
 | :--- | :--- |
-| **Oct – Dec 2026 *(Current)*** | CIQUP lab accompaniment (`A#2`), modular letterform trials (`v0.1-Fe`), AI + FontLab/Python scripting experiments, and GitHub Hub setup |
+| **Oct – Dec 2026 *(Current)*** | CIQUP lab accompaniment (`A#2`), Phase 01 concept synthesis (`C01`–`C06`, incl. `C01.c` Digital Twin & `C06` `calt` Foundry), 520-entry SoTA + technical feasibility audit, and parallel PoC Tracks 1 (`fontTools` `calt` build) & 2 (7-segment/coaxial G-code simulator) |
 | **Oct 2026 – Jun 2027** | Data verification & treatment (`A#1.4`, `A#2`, `A#5.2`) feeding data-driven typographic behaviors |
 | **30 March 2027 *(M24)*** | **Task 5.3 Milestone & iChem4M Critical Materials Symposium:** 1-day symposium led by PI Prof. Luís Belchior Santos; FBAUP/i2ADS status update (*ponto de situação*), visualizations, or barebones proof-of-concept demo alongside Task 5.3 online data-visualization tools |
 | **19 – 26 May 2027** | **Unfolding Technical Objects (2nd Ed. — FBAUP):** iChem4M exhibition & seminar on the language and materiality of technical objects and associated processes ([1st ed.](https://www.up.pt/philme/uto/)) + student poster call promoted with **MDGPE** |

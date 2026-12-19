@@ -1098,11 +1098,12 @@ code {
 .swatch-c03 { background: #2563eb; border-color: #2563eb; }
 .swatch-c04 { background: #a8431b; border-color: #a8431b; }
 .swatch-c05 { background: #0f9d74; border-color: #0f9d74; }
+.swatch-c06 { background: #6d28d9; border-color: #6d28d9; }
 
 .concept-periodic-table {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
   align-items: start;
 }
 
@@ -1118,6 +1119,7 @@ code {
 .concept-group[data-concept="C03"] { --group-color: #2563eb; }
 .concept-group[data-concept="C04"] { --group-color: #a8431b; }
 .concept-group[data-concept="C05"] { --group-color: #0f9d74; }
+.concept-group[data-concept="C06"] { --group-color: #6d28d9; }
 
 .group-head {
   display: flex;

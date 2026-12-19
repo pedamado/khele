@@ -1,6 +1,6 @@
 /**
  * Khēlē (khele) — Internal Concept Page Script
- * Renders the baked SoTA Moodboard for the active concept (`data-concept="C01".."C05"`)
+ * Renders the baked SoTA Moodboard for the active concept (`data-concept="C01".."C06"`)
  * once curation JSON is populated in `moodboards-data.js`, or presents the structured
  * awaiting-curation architectural placeholder until then.
  */

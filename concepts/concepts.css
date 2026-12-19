@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Khēlē (khele) — Internal Concept Pages (C01–C05) Stylesheet
+   Khēlē (khele) — Internal Concept Pages (C01–C06) Stylesheet
    Extends ../styles.css (Dieter Rams / Periodic-Table Minimalist Design System)
    ========================================================================== */
 
@@ -8,6 +8,7 @@ body[data-concept="C02"] { --concept-accent: #ea580c; --concept-soft: #fff2eb; }
 body[data-concept="C03"] { --concept-accent: #2563eb; --concept-soft: #eff6ff; }
 body[data-concept="C04"] { --concept-accent: #a8431b; --concept-soft: #fdf3ee; }
 body[data-concept="C05"] { --concept-accent: #0f9d74; --concept-soft: #ecfdf5; }
+body[data-concept="C06"] { --concept-accent: #6d28d9; --concept-soft: #f5f3ff; }
 
 /* Periodic Sibling Navigation Bar */
 .periodic-subnav {
@@ -39,6 +40,7 @@ body[data-concept="C05"] { --concept-accent: #0f9d74; --concept-soft: #ecfdf5; }
 .concept-periodic-pills {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 0.35rem;
 }
 
