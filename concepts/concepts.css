@@ -340,6 +340,57 @@ body[data-concept="C06"] { --concept-accent: #6d28d9; --concept-soft: #f5f3ff; }
   align-self: flex-start;
 }
 
+/* Layer 2 Contextual Deep-Research Status Banner on Concept Pages */
+.contextual-protocol-banner {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--concept-accent, var(--accent));
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contextual-protocol-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.contextual-protocol-top strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.contextual-protocol-banner p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.contextual-cat-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contextual-cat-list li {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.16rem 0.45rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
 /* SoTA Moodboard Visualization Frame (Placeholder & Baked Live Viewer) */
 .moodboard-stage {
   background: var(--surface);

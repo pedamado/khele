@@ -1258,6 +1258,58 @@ code {
   color: var(--ink);
 }
 
+/* Two-Layer Contextual SoTA Protocol Strip */
+.sota-protocol-strip {
+  margin-top: 1.4rem;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--ink);
+  background: var(--surface);
+  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.sota-protocol-strip h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sota-protocol-strip p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
+}
+
+.protocol-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.32rem;
+  margin-top: 0.65rem;
+}
+
+.protocol-cat-pills span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.16rem 0.48rem;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 760px) {
+  .sota-protocol-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1080px) {
   .concept-periodic-table {
