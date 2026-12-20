@@ -3,7 +3,7 @@
 # Contextual State of the Art Dossier — `C02` (*Element-Synthesis Stencil Foundry*)
 
 - **Research Date:** `2026-12-19`
-- **Project Relation:** Primary Concept **`C02`** (*Pattern-Based Recombination Lab & Laser-Cut Stencil Game*) across articulations **`C02.a`** (Modular Stencil Web Lab), **`C02.b`** (Waste-Nested Laser / 3D Fabrication Plan), and **`C02.c`** (Family Print Discovery Game — *searching for a new element*). Linked to Macro General SoTA ([`SoTA Catalog (520)`](../../sota/sota-catalog.html), Trials `T08` & `T11`).
+- **Project Relation:** Primary Concept **`C02`** (*Pattern-Based Recombination Lab & Laser-Cut Stencil Game*) across articulations **`C02.a`** (Modular Stencil Web Lab), **`C02.b`** (Waste-Nested Laser / 3D Fabrication Plan), and **`C02.c`** (Family Print Discovery Game — *searching for a new element*). Linked to Macro General SoTA ([`SoTA Catalog (521)`](../../sota/sota-catalog.html), Trials `T08` & `T11`).
 - **Defined 5 Contextual Axes:**
   1. **Conceptual Core / Metaphor:** Green Chemistry Principle #2 (**Atom Economy** — maximizing usable output per unit of starting material and visualizing off-cut waste) enacted through modular typographic recombination.
   2. **Technical / Interaction Mechanism:** Browser-based modular stencil-safe glyph builder (automatic structural bridges ≥ 1.5 mm) + real-time **Shape Budget / Waste Score** + dual export (`.otf` font + true-shape nested `.svg`/`.dxf` laser sheet or `.stl` tiles).

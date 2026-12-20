@@ -3,7 +3,7 @@
 # Contextual State of the Art Dossier — `C04` (*Depleting Fount / Re-Printed Matter*)
 
 - **Research Date:** `2026-12-19`
-- **Project Relation:** Primary Concept **`C04`** (*Scarcity, Overprint Reuse & Stoichiometric-Limit Speculative Typeface*, proposed by **Fabrício Fava** and co-developed with **Pedro Amado** & **Camila Mangueira**) across sub-variants **`C04.1`** (*Jazida Finita & Palimpsesto*), **`C04.2`** (*Balanço Estequiométrico & Sobreimpressão*), and **`C04.3`** (*Síntese por Sobras e Precursores*). Linked to Macro General SoTA ([`SoTA Catalog (520)`](../../sota/sota-catalog.html), Trials `T02` & `T04`).
+- **Project Relation:** Primary Concept **`C04`** (*Scarcity, Overprint Reuse & Stoichiometric-Limit Speculative Typeface*, proposed by **Fabrício Fava** and co-developed with **Pedro Amado** & **Camila Mangueira**) across sub-variants **`C04.1`** (*Jazida Finita & Palimpsesto*), **`C04.2`** (*Balanço Estequiométrico & Sobreimpressão*), and **`C04.3`** (*Síntese por Sobras e Precursores*). Linked to Macro General SoTA ([`SoTA Catalog (521)`](../../sota/sota-catalog.html), Trials `T02` & `T04`).
 - **Defined 5 Contextual Axes:**
   1. **Conceptual Core / Metaphor:** Breaking the digital illusion of infinite abundance by fusing **Critical Raw Material scarcity & urban mining**, **chemical stoichiometry (limiting reagents)**, **Oulipian lipograms**, and **Karel Martens's salvaged-paper overprinting**.
   2. **Technical / Interaction Mechanism:** Pure OpenType `GSUB` (`calt`/`liga`) finite-state character depletion & precursor synthesis + `COLR` translucent chromatic overprint layers + shared web reserve enforcing word recycling or overprinting.

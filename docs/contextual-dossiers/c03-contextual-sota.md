@@ -3,7 +3,7 @@
 # Contextual State of the Art Dossier — `C03` (*Molecular Loom / Life-Chelate*)
 
 - **Research Date:** `2026-12-19`
-- **Project Relation:** Primary Concept **`C03`** (*Abstract Chelation Tapestry & Cellular-Automaton Font Lab*, with planned CIQUP Cartesian-grid co-design with Prof. Alexandra Gaspar) across pattern-to-font compilation models **`C03.a`** (Tapestry / Pattern-Tile Font), **`C03.b`** (Pattern-as-Pixel Latin-1 Font), and **`C03.c`** (Hidden Ionic-Clay Letter Masks). Linked to Macro General SoTA ([`SoTA Catalog (520)`](../../sota/sota-catalog.html), Trials `T07` & `T11`).
+- **Project Relation:** Primary Concept **`C03`** (*Abstract Chelation Tapestry & Cellular-Automaton Font Lab*, with planned CIQUP Cartesian-grid co-design with Prof. Alexandra Gaspar) across pattern-to-font compilation models **`C03.a`** (Tapestry / Pattern-Tile Font), **`C03.b`** (Pattern-as-Pixel Latin-1 Font), and **`C03.c`** (Hidden Ionic-Clay Letter Masks). Linked to Macro General SoTA ([`SoTA Catalog (521)`](../../sota/sota-catalog.html), Trials `T07` & `T11`).
 - **Defined 5 Contextual Axes:**
   1. **Conceptual Core / Metaphor:** Abstract ecological weaving (*tecelagem / tapete*) where resource economy, reaction optimization, and pollution cost are felt experientially before explicit chemical notation is revealed.
   2. **Technical / Interaction Mechanism:** Finite-token Cartesian grid + flowing solvent "snow" sweep + metal injection (`Fe`/`Cu` → `Eu`) driving a pseudo–Game of Life cellular automaton ("padrão cheio" chelation rule) + client-side `.otf`/`.woff2` font export.

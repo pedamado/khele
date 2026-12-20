@@ -3,7 +3,7 @@
 # Contextual State of the Art Dossier — `C01` (*Living Word-Molecules*) & `C01.c` (*AlphaBot / 7-Segment Digital Twin*)
 
 - **Research Date:** `2026-12-19`
-- **Project Relation:** Primary Concept **`C01`** (*Molecular Bond-Arm Typography*, adhering to Pedro Amado's Jan 2026 proposal *Rare Elements Variable Type*) across articulations **`C01.a`** (Literal Substitution), **`C01.b`** (Invisible GSUB/HOI Cascade), and **`C01.c`** (*AlphaBot* / 7-Segment Rotation Editor & Bidirectional Stepper Digital Twin — Trial `T10`). Linked to Macro General SoTA ([`SoTA Catalog (520)`](../../sota/sota-catalog.html), 520 entries) and KB Expanded Technical SoTA (#04).
+- **Project Relation:** Primary Concept **`C01`** (*Molecular Bond-Arm Typography*, adhering to Pedro Amado's Jan 2026 proposal *Rare Elements Variable Type*) across articulations **`C01.a`** (Literal Substitution), **`C01.b`** (Invisible GSUB/HOI Cascade), and **`C01.c`** (*AlphaBot* / 7-Segment Rotation Editor & Bidirectional Stepper Digital Twin — Trial `T10`). Linked to Macro General SoTA ([`SoTA Catalog (521)`](../../sota/sota-catalog.html), 521 entries) and KB Expanded Technical SoTA (#04).
 - **Defined 5 Contextual Axes:**
   1. **Conceptual Core / Metaphor:** Characters as atoms and words as reversible molecules (`C01.a`–`b`); physical mass conservation with zero dropped or wasted parts via rotating mechanical bonds (`C01.c`).
   2. **Technical / Interaction Mechanism:** Modular skeleton + snap-on rotating bond arms, bidirectional `GSUB` (`calt`/`salt`), `HOI` variable axes & timed JS reagent loops (`C01.a`–`b`); 7/14-segment & coaxial dual-arm rotation-only web editor streaming G-code/JSON via WebSerial/WebSocket to `ESP32` (`FluidNC`) + `TMC2209` steppers + `AS5600` magnetic encoders (`C01.c`).
